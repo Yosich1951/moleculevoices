@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>От спектра к звуку • Музыка молекул</title>
+<style>
+:root {
+  --bg: #0e1014; --card: rgba(255, 255, 255, .045); --card2: rgba(255, 255, 255, .07);
+  --line: rgba(255, 255, 255, .09); --text: #eceae6; --muted: #9aa0a8;
+  --accent: #d99a4e; --accent2: #d96f4e;
+  --grad: linear-gradient(135deg, #ecb264, #d96f4e);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--text);
+  font: 16px/1.55 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(217, 154, 78, .16), transparent 60%),
+    radial-gradient(800px 520px at 96% 4%, rgba(110, 150, 200, .13), transparent 60%),
+    #0e1014;
+  background-attachment: fixed;
+}
+main { max-width: 1100px; margin: 0 auto; padding: 26px 20px 60px; }
+h1 {
+  font-size: clamp(30px, 4vw, 42px); margin: 6px 0 6px; letter-spacing: .2px;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text;
+  color: transparent; display: inline-block;
+}
+h2 { font-size: 20px; margin: 30px 0 12px; }
+h3 { font-size: 15px; margin: 0 0 8px; color: var(--muted); text-transform: uppercase;
+  letter-spacing: .8px; }
+.sub { color: var(--muted); font-size: 14.5px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button {
+  font: inherit; padding: 10px 17px; border-radius: 11px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card2); color: var(--text);
+  transition: border-color .2s ease, transform .15s ease, box-shadow .2s ease;
+}
+button:hover { border-color: rgba(217, 154, 78, .6); }
+button.big { font-size: 16px; padding: 12px 20px; min-height: 48px; }
+button.primary {
+  background: var(--grad); border: none; color: #17130c; font-weight: 600;
+  box-shadow: 0 6px 18px rgba(217, 130, 78, .3);
+}
+button.primary:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(217, 130, 78, .4); }
+.note {
+  background: var(--card); border-left: 3px solid var(--accent); border-radius: 10px;
+  padding: 11px 15px; margin: 10px 0; font-size: 14.5px;
+  border-top: 1px solid var(--line); border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.note b { color: var(--accent); }
+details { border: 1px solid var(--line); border-radius: 11px; padding: 10px 16px;
+  margin: 10px 0; background: var(--card); }
+details summary { cursor: pointer; font-weight: 600; }
+table.bands { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+table.bands th, table.bands td { text-align: left; padding: 6px 10px;
+  border-bottom: 1px solid var(--line); }
+table.bands th { color: var(--muted); font-weight: 600; }
+td.freq { font-variant-numeric: tabular-nums; }
+.intro-slot { border: 1px dashed rgba(255, 255, 255, .18); border-radius: 11px;
+  padding: 11px 15px; margin: 10px 0; font-size: 14px; color: var(--muted); }
+footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
+  font-size: 13px; color: var(--muted); }
+
+/* --- new-year badge --- */
+.nybadge {
+  display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px;
+  border-radius: 999px; margin: 4px 0 6px; font-size: 14.5px; color: #f2ddbb;
+  background: rgba(217, 154, 78, .1); border: 1px solid rgba(217, 154, 78, .45);
+}
+.nybadge .sparkle { animation: sparkle 1.6s ease-in-out infinite; }
+@keyframes sparkle { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+
+/* --- snowfall --- */
+
+/* --- gallery --- */
+.hero {
+  position: relative; overflow: hidden; padding: 26px 26px 24px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  margin: 14px 0 8px; backdrop-filter: blur(6px);
+}
+.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px; }
+.gcard {
+  display: block; background: var(--card); border: 1px solid var(--line);
+  border-radius: 16px; padding: 16px 18px; color: var(--text);
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+}
+.gcard:hover { border-color: rgba(217, 154, 78, .65); transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .4); }
+.gcard .head { display: flex; gap: 10px; align-items: baseline; }
+.gcard .num { color: var(--accent); font-weight: 700; }
+.gcard .title { font-size: 18px; font-weight: 700; }
+.gcard .thumb { margin: 10px 0 6px; background: #fbfaf7; border-radius: 12px;
+  padding: 6px; }
+.gcard .thumb svg .bond { stroke: #5f6b76; }
+.gcard .thumb svg .atomlabel { fill: #fff; }
+.gcard .go { color: var(--accent); font-size: 14px; }
+.gcard .molchip { display: inline-block; width: 11px; height: 11px;
+  border-radius: 3px; margin-right: 6px; }
+
+/* --- molecule card page --- */
+.topbar { display: flex; justify-content: space-between; gap: 12px;
+  align-items: center; flex-wrap: wrap; margin-bottom: 0; }
+.navbtns { display: flex; gap: 10px; flex-wrap: wrap; }
+.ny-layers { position: relative; height: 240px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  overflow: hidden; backdrop-filter: blur(6px); }
+.ny-layers .layer { position: absolute; }
+.snow-layer { inset: 0; z-index: 1; }
+.flake { position: absolute; top: -14px; color: rgba(255, 255, 255, .5);
+  animation: fall linear infinite; pointer-events: none; user-select: none; }
+@keyframes fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  82% { opacity: .55; }
+  100% { transform: translateY(228px) rotate(40deg); opacity: 0; }
+}
+.hat { z-index: 2; right: 26px; top: -6px; width: 200px; height: auto;
+  animation: nyswing 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes nyswing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+.greet { z-index: 3; left: 26px; top: 96px; font-size: 22px; color: #f2ddbb;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+@keyframes nyswing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.chip {
+  font-size: 13px; border: 1px solid var(--line); background: var(--card2);
+  color: var(--text); border-radius: 999px; padding: 6px 14px; cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.chip.active {
+  background: var(--grad); border-color: transparent; color: #17130c; font-weight: 600;
+}
+.chip.meta { cursor: default; color: var(--muted); }
+.molchip { display: inline-block; width: 11px; height: 11px; border-radius: 3px;
+  margin-right: 6px; }
+.transport { display: flex; gap: 14px; align-items: center; margin: 12px 0 6px; }
+.playbtn {
+  width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--grad); color: #17130c; font-size: 22px; flex: 0 0 60px;
+  box-shadow: 0 8px 22px rgba(217, 130, 78, .35);
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+.playbtn:hover { transform: scale(1.05); }
+.playbtn:active { transform: scale(.97); }
+.trackbar { flex: 1; height: 10px; background: var(--card2); border-radius: 5px;
+  cursor: pointer; position: relative; }
+.trackbar .fill {
+  position: absolute; inset: 0 auto 0 0; width: 0%; background: var(--grad);
+  border-radius: 5px;
+}
+.time { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted);
+  min-width: 96px; text-align: right; }
+.trackname { font-size: 14px; color: #7aa6c2; margin-bottom: 2px; }
+.grid { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(320px, 1fr);
+  gap: 18px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 16px; backdrop-filter: blur(6px);
+}
+.panel h3 { color: var(--muted); font-size: 12.5px; text-transform: uppercase;
+  letter-spacing: .8px; }
+.whitebox { background: #fcfbf8; border-radius: 14px; padding: 12px 14px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .04); }
+.structureBox { flex: 0 0 300px; }
+.structure .bond { stroke: #5f6b76; stroke-width: 2; stroke-linecap: round;
+  transition: stroke .25s ease; }
+.structure .atom { stroke: #4a4a4a; stroke-width: 1; transition: fill .25s ease; }
+.structure .atomlabel { text-anchor: middle; fill: #ffffff; font-size: 11px;
+  font-weight: 700; pointer-events: none; }
+.structure .frag { transition: transform .35s ease; transform-box: fill-box;
+  transform-origin: center; cursor: pointer; }
+.structure .frag.singing { animation: breathe 1.15s ease-in-out infinite; }
+.structure .frag.singing .atom { fill: var(--fragcolor); stroke: #222; }
+.structure .frag.singing .atomlabel { fill: #fff; }
+.structure .frag.singing .bond { stroke: var(--fragcolor); stroke-width: 3.5; }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.legendchips { display: flex; gap: 7px; flex-wrap: wrap; margin: 8px 0; }
+.chip.legend { background: #fff; color: #333; border: 1.5px solid var(--chipcolor);
+  transition: background .2s ease, color .2s ease; }
+.chip.legend.active { background: var(--chipcolor); color: #fff; }
+.bandchart .bar { cursor: pointer; opacity: .82; transition: opacity .2s ease,
+  stroke .2s ease; }
+.bandchart .bar.singing { opacity: 1; stroke: #17130c; stroke-width: 2; }
+.bandchart .axisline { stroke: #b9b9b3; }
+.bandchart .ticktext { fill: #5a5a5a; font-size: 13px; }
+.bandchart .ticktext.unit { font-size: 14px; font-weight: 600; fill: #333; }
+audio.full { width: 100%; height: 40px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="topbar">
+    <h1>От спектра к звуку</h1>
+    <div class="navbtns">
+      <button class="big" onclick="location.href='how.html'">Как это устроено</button>
+      <button class="big" onclick="location.href='glossary.html'">Словарь</button>
+    </div>
+  </div>
+
+  <div class="sub" style="margin-bottom:12px">Камерные миниатюры из инфракрасных спектров молекул • Виктор Искалин</div>
+  <section class="ny-layers">
+    <div class="layer snow-layer" aria-hidden="true">
+      <span class="flake" style="left:6%; animation-duration:7s">❄</span>
+      <span class="flake" style="left:16%; animation-duration:9s; animation-delay:1.2s; font-size:11px">❄</span>
+      <span class="flake" style="left:28%; animation-duration:6s; animation-delay:2.1s">❄</span>
+      <span class="flake" style="left:39%; animation-duration:10s; animation-delay:.4s; font-size:10px">❄</span>
+      <span class="flake" style="left:52%; animation-duration:7.5s; animation-delay:2.8s; font-size:12px">❄</span>
+      <span class="flake" style="left:64%; animation-duration:8.5s; animation-delay:1.7s">❄</span>
+      <span class="flake" style="left:75%; animation-duration:6.5s; animation-delay:.9s; font-size:11px">❄</span>
+      <span class="flake" style="left:86%; animation-duration:9.5s; animation-delay:2.4s">❄</span>
+      <span class="flake" style="left:94%; animation-duration:7s; animation-delay:3.1s; font-size:12px">❄</span>
+    </div>
+    <img class="layer hat" src="assets/ny.png" alt="новогодняя шапочка">
+    <div class="layer greet">Поздравляю с наступающим Новым Годом!</div>
+  </section>
+      <span style="left:6%; animation-duration:7s">❄</span>
+      <span style="left:16%; animation-duration:9s; animation-delay:1.2s; font-size:11px">❄</span>
+      <span style="left:28%; animation-duration:6s; animation-delay:2.1s">❄</span>
+      <span style="left:39%; animation-duration:10s; animation-delay:.4s; font-size:10px">❄</span>
+      <span style="left:52%; animation-duration:7.5s; animation-delay:2.8s; font-size:12px">❄</span>
+      <span style="left:64%; animation-duration:8.5s; animation-delay:1.7s">❄</span>
+      <span style="left:75%; animation-duration:6.5s; animation-delay:.9s; font-size:11px">❄</span>
+      <span style="left:86%; animation-duration:9.5s; animation-delay:2.4s">❄</span>
+      <span style="left:94%; animation-duration:7s; animation-delay:3.1s; font-size:12px">❄</span>
+    </div>
+  </section>
+
+  <h2>Карточки молекул</h2>
+  <div class="gallery">
+    <a class='gcard' href='acetone.html'><div class='head'><span class='num'>I</span><span class='title'>«Договори за меня»</span></div><div class='sub' style='margin:2px 0 6px'><span class='molchip' style='background:#d98e4a'></span>Ацетон • C<sub>3</sub>H<sub>6</sub>O • 4 полос • 36 с</div><div class='thumb'><svg class='structure' viewBox='0 0 288 196' width='200'>
+<g class='frag' data-tag='CH3' style='--fragcolor:#e67e22'><title>метил: метильная группа –CH₃</title>
+<line x1='60' y1='130' x2='26' y2='102' class='bond'/>
+<line x1='60' y1='130' x2='26' y2='158' class='bond'/>
+<line x1='60' y1='130' x2='74' y2='82' class='bond'/>
+<line x1='220' y1='130' x2='186' y2='166' class='bond'/>
+<line x1='220' y1='130' x2='254' y2='102' class='bond'/>
+<line x1='220' y1='130' x2='254' y2='158' class='bond'/>
+<circle cx='60' cy='130' r='10' fill='#2b2b2b' class='atom'/>
+<text x='60' y='134' class='atomlabel'>C</text>
+<circle cx='220' cy='130' r='10' fill='#2b2b2b' class='atom'/>
+<text x='220' y='134' class='atomlabel'>C</text>
+<circle cx='26' cy='102' r='10' fill='#8a8a8a' class='atom'/>
+<text x='26' y='106' class='atomlabel'>H</text>
+<circle cx='26' cy='158' r='10' fill='#8a8a8a' class='atom'/>
+<text x='26' y='162' class='atomlabel'>H</text>
+<circle cx='74' cy='82' r='10' fill='#8a8a8a' class='atom'/>
+<text x='74' y='86' class='atomlabel'>H</text>
+<circle cx='186' cy='166' r='10' fill='#8a8a8a' class='atom'/>
+<text x='186' y='170' class='atomlabel'>H</text>
+<circle cx='254' cy='102' r='10' fill='#8a8a8a' class='atom'/>
+<text x='254' y='106' class='atomlabel'>H</text>
+<circle cx='254' cy='158' r='10' fill='#8a8a8a' class='atom'/>
+<text x='254' y='162' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='CO' style='--fragcolor:#c0392b'><title>карбонил: карбонил –C=O (самая сильная полоса у кислот и кетонов)</title>
+<line x1='140' y1='130' x2='186' y2='94' class='bond'/>
+<line x1='140' y1='134' x2='186' y2='98' class='bond'/>
+<circle cx='140' cy='130' r='10' fill='#2b2b2b' class='atom'/>
+<text x='140' y='134' class='atomlabel'>C</text>
+<circle cx='186' cy='94' r='10' fill='#c0392b' class='atom'/>
+<text x='186' y='98' class='atomlabel'>O</text>
+</g>
+<g class='frag' data-tag='CC' style='--fragcolor:#8e44ad'><title>связь C–C: связь –C–C– углеродного скелета</title>
+<line x1='60' y1='130' x2='140' y2='130' class='bond'/>
+<line x1='140' y1='130' x2='220' y2='130' class='bond'/>
+<circle cx='60' cy='130' r='10' fill='#2b2b2b' class='atom'/>
+<text x='60' y='134' class='atomlabel'>C</text>
+<circle cx='140' cy='130' r='10' fill='#2b2b2b' class='atom'/>
+<text x='140' y='134' class='atomlabel'>C</text>
+<circle cx='220' cy='130' r='10' fill='#2b2b2b' class='atom'/>
+<text x='220' y='134' class='atomlabel'>C</text>
+</g>
+</svg></div><span class='go'>Открыть карточку →</span></a>
+<a class='gcard' href='methane.html'><div class='head'><span class='num'>II</span><span class='title'>«Игра на двух нотах»</span></div><div class='sub' style='margin:2px 0 6px'><span class='molchip' style='background:#6fb3d9'></span>Метан • CH<sub>4</sub> • 2 полос • 52 с</div><div class='thumb'><svg class='structure' viewBox='0 0 212 208' width='200'>
+<g class='frag' data-tag='bend' style='--fragcolor:#2980b9'><title>деформационная: деформационное колебание: угол между связями меняется</title>
+<line x1='120' y1='120' x2='120' y2='62' class='bond'/>
+<line x1='120' y1='120' x2='178' y2='120' class='bond'/>
+<line x1='120' y1='120' x2='120' y2='178' class='bond'/>
+<line x1='120' y1='120' x2='62' y2='120' class='bond'/>
+<circle cx='120' cy='120' r='10' fill='#2b2b2b' class='atom'/>
+<text x='120' y='124' class='atomlabel'>C</text>
+<circle cx='120' cy='62' r='10' fill='#8a8a8a' class='atom'/>
+<text x='120' y='66' class='atomlabel'>H</text>
+<circle cx='178' cy='120' r='10' fill='#8a8a8a' class='atom'/>
+<text x='178' y='124' class='atomlabel'>H</text>
+<circle cx='120' cy='178' r='10' fill='#8a8a8a' class='atom'/>
+<text x='120' y='182' class='atomlabel'>H</text>
+<circle cx='62' cy='120' r='10' fill='#8a8a8a' class='atom'/>
+<text x='62' y='124' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='stretch' style='--fragcolor:#8e44ad'><title>валентная: валентное колебание: связи растягиваются и сжимаются вдоль</title>
+<line x1='120' y1='120' x2='120' y2='62' class='bond'/>
+<line x1='120' y1='120' x2='178' y2='120' class='bond'/>
+<line x1='120' y1='120' x2='120' y2='178' class='bond'/>
+<line x1='120' y1='120' x2='62' y2='120' class='bond'/>
+<circle cx='120' cy='120' r='10' fill='#2b2b2b' class='atom'/>
+<text x='120' y='124' class='atomlabel'>C</text>
+<circle cx='120' cy='62' r='10' fill='#8a8a8a' class='atom'/>
+<text x='120' y='66' class='atomlabel'>H</text>
+<circle cx='178' cy='120' r='10' fill='#8a8a8a' class='atom'/>
+<text x='178' y='124' class='atomlabel'>H</text>
+<circle cx='120' cy='178' r='10' fill='#8a8a8a' class='atom'/>
+<text x='120' y='182' class='atomlabel'>H</text>
+<circle cx='62' cy='120' r='10' fill='#8a8a8a' class='atom'/>
+<text x='62' y='124' class='atomlabel'>H</text>
+</g>
+</svg></div><span class='go'>Открыть карточку →</span></a>
+<a class='gcard' href='formaldehyde.html'><div class='head'><span class='num'>III</span><span class='title'>«Знакомый голос»</span></div><div class='sub' style='margin:2px 0 6px'><span class='molchip' style='background:#79c28c'></span>Формальдегид • CH<sub>2</sub>O • 4 полос • 56 с</div><div class='thumb'><svg class='structure' viewBox='0 0 200 216' width='200'>
+<g class='frag' data-tag='CO' style='--fragcolor:#c0392b'><title>карбонил: карбонил –C=O (самая сильная полоса у кислот и кетонов)</title>
+<line x1='110' y1='130' x2='166' y2='94' class='bond'/>
+<line x1='110' y1='134' x2='166' y2='98' class='bond'/>
+<circle cx='110' cy='130' r='10' fill='#2b2b2b' class='atom'/>
+<text x='110' y='134' class='atomlabel'>C</text>
+<circle cx='166' cy='94' r='10' fill='#c0392b' class='atom'/>
+<text x='166' y='98' class='atomlabel'>O</text>
+</g>
+<g class='frag' data-tag='wag' style='--fragcolor:#f39c12'><title>веерные: веерная деформация: атомы водорода качаются из плоскости молекулы, как веер</title>
+<line x1='110' y1='130' x2='66' y2='94' class='bond'/>
+<line x1='110' y1='130' x2='110' y2='186' class='bond'/>
+<circle cx='110' cy='130' r='10' fill='#2b2b2b' class='atom'/>
+<text x='110' y='134' class='atomlabel'>C</text>
+<circle cx='66' cy='94' r='10' fill='#8a8a8a' class='atom'/>
+<text x='66' y='98' class='atomlabel'>H</text>
+<circle cx='110' cy='186' r='10' fill='#8a8a8a' class='atom'/>
+<text x='110' y='190' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='rock' style='--fragcolor:#16a085'><title>маятниковые: маятниковая деформация: группа качается в плоскости молекулы</title>
+<line x1='110' y1='130' x2='66' y2='94' class='bond'/>
+<line x1='110' y1='130' x2='110' y2='186' class='bond'/>
+<circle cx='66' cy='94' r='10' fill='#8a8a8a' class='atom'/>
+<text x='66' y='98' class='atomlabel'>H</text>
+<circle cx='110' cy='186' r='10' fill='#8a8a8a' class='atom'/>
+<text x='110' y='190' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='scissor' style='--fragcolor:#c0392b'><title>ножничные: ножничная деформация: атомы сходятся и расходятся, как ножницы</title>
+<line x1='110' y1='130' x2='66' y2='94' class='bond'/>
+<line x1='110' y1='130' x2='110' y2='186' class='bond'/>
+<circle cx='66' cy='94' r='10' fill='#8a8a8a' class='atom'/>
+<text x='66' y='98' class='atomlabel'>H</text>
+<circle cx='110' cy='186' r='10' fill='#8a8a8a' class='atom'/>
+<text x='110' y='190' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='quote' style='--fragcolor:#7f8c8d'><title>цитата ацетона: цитата: внутри пьесы звучат полосы другой молекулы — ацетона</title>
+<line x1='110' y1='130' x2='166' y2='94' class='bond'/>
+<line x1='110' y1='134' x2='166' y2='98' class='bond'/>
+<line x1='110' y1='130' x2='66' y2='94' class='bond'/>
+<line x1='110' y1='130' x2='110' y2='186' class='bond'/>
+<circle cx='110' cy='130' r='10' fill='#2b2b2b' class='atom'/>
+<text x='110' y='134' class='atomlabel'>C</text>
+<circle cx='166' cy='94' r='10' fill='#c0392b' class='atom'/>
+<text x='166' y='98' class='atomlabel'>O</text>
+<circle cx='66' cy='94' r='10' fill='#8a8a8a' class='atom'/>
+<text x='66' y='98' class='atomlabel'>H</text>
+<circle cx='110' cy='186' r='10' fill='#8a8a8a' class='atom'/>
+<text x='110' y='190' class='atomlabel'>H</text>
+</g>
+</svg></div><span class='go'>Открыть карточку →</span></a>
+<a class='gcard' href='water.html'><div class='head'><span class='num'>IV</span><span class='title'>«Перед рассветом»</span></div><div class='sub' style='margin:2px 0 6px'><span class='molchip' style='background:#7d9ce0'></span>Вода • H<sub>2</sub>O • 3 полос • 69 с</div><div class='thumb'><svg class='structure' viewBox='0 0 202 198' width='200'>
+<g class='frag' data-tag='bend' style='--fragcolor:#2980b9'><title>деформационная: деформационное колебание: угол между связями меняется</title>
+<line x1='120' y1='120' x2='72' y2='168' class='bond'/>
+<line x1='120' y1='120' x2='168' y2='168' class='bond'/>
+<circle cx='120' cy='120' r='10' fill='#c0392b' class='atom'/>
+<text x='120' y='124' class='atomlabel'>O</text>
+<circle cx='72' cy='168' r='10' fill='#8a8a8a' class='atom'/>
+<text x='72' y='172' class='atomlabel'>H</text>
+<circle cx='168' cy='168' r='10' fill='#8a8a8a' class='atom'/>
+<text x='168' y='172' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='symmetric' style='--fragcolor:#27ae60'><title>симметричная: симметричное валентное колебание: атомы движутся к центру и обратно синхронно</title>
+<line x1='120' y1='120' x2='72' y2='168' class='bond'/>
+<line x1='120' y1='120' x2='168' y2='168' class='bond'/>
+<circle cx='120' cy='120' r='10' fill='#c0392b' class='atom'/>
+<text x='120' y='124' class='atomlabel'>O</text>
+<circle cx='72' cy='168' r='10' fill='#8a8a8a' class='atom'/>
+<text x='72' y='172' class='atomlabel'>H</text>
+<circle cx='168' cy='168' r='10' fill='#8a8a8a' class='atom'/>
+<text x='168' y='172' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='antisymmetric' style='--fragcolor:#e67e22'><title>асимметричная: асимметричное валентное колебание: атомы движутся в противофазе</title>
+<line x1='120' y1='120' x2='72' y2='168' class='bond'/>
+<line x1='120' y1='120' x2='168' y2='168' class='bond'/>
+<circle cx='120' cy='120' r='10' fill='#c0392b' class='atom'/>
+<text x='120' y='124' class='atomlabel'>O</text>
+<circle cx='72' cy='168' r='10' fill='#8a8a8a' class='atom'/>
+<text x='72' y='172' class='atomlabel'>H</text>
+<circle cx='168' cy='168' r='10' fill='#8a8a8a' class='atom'/>
+<text x='168' y='172' class='atomlabel'>H</text>
+</g>
+</svg></div><span class='go'>Открыть карточку →</span></a>
+<a class='gcard' href='heavy_water.html'><div class='head'><span class='num'>V</span><span class='title'>«То же утро»</span></div><div class='sub' style='margin:2px 0 6px'><span class='molchip' style='background:#b18ad9'></span>Тяжёлая вода • D<sub>2</sub>O • 3 полос • 56 с</div><div class='thumb'><svg class='structure' viewBox='0 0 202 198' width='200'>
+<g class='frag' data-tag='bend' style='--fragcolor:#2980b9'><title>деформационная: деформационное колебание: угол между связями меняется</title>
+<line x1='120' y1='120' x2='72' y2='168' class='bond'/>
+<line x1='120' y1='120' x2='168' y2='168' class='bond'/>
+<circle cx='120' cy='120' r='10' fill='#c0392b' class='atom'/>
+<text x='120' y='124' class='atomlabel'>O</text>
+<circle cx='72' cy='168' r='10' fill='#8a8a8a' class='atom'/>
+<text x='72' y='172' class='atomlabel'>D</text>
+<circle cx='168' cy='168' r='10' fill='#8a8a8a' class='atom'/>
+<text x='168' y='172' class='atomlabel'>D</text>
+</g>
+<g class='frag' data-tag='symmetric' style='--fragcolor:#27ae60'><title>симметричная: симметричное валентное колебание: атомы движутся к центру и обратно синхронно</title>
+<line x1='120' y1='120' x2='72' y2='168' class='bond'/>
+<line x1='120' y1='120' x2='168' y2='168' class='bond'/>
+<circle cx='120' cy='120' r='10' fill='#c0392b' class='atom'/>
+<text x='120' y='124' class='atomlabel'>O</text>
+<circle cx='72' cy='168' r='10' fill='#8a8a8a' class='atom'/>
+<text x='72' y='172' class='atomlabel'>D</text>
+<circle cx='168' cy='168' r='10' fill='#8a8a8a' class='atom'/>
+<text x='168' y='172' class='atomlabel'>D</text>
+</g>
+<g class='frag' data-tag='antisymmetric' style='--fragcolor:#e67e22'><title>асимметричная: асимметричное валентное колебание: атомы движутся в противофазе</title>
+<line x1='120' y1='120' x2='72' y2='168' class='bond'/>
+<line x1='120' y1='120' x2='168' y2='168' class='bond'/>
+<circle cx='120' cy='120' r='10' fill='#c0392b' class='atom'/>
+<text x='120' y='124' class='atomlabel'>O</text>
+<circle cx='72' cy='168' r='10' fill='#8a8a8a' class='atom'/>
+<text x='72' y='172' class='atomlabel'>D</text>
+<circle cx='168' cy='168' r='10' fill='#8a8a8a' class='atom'/>
+<text x='168' y='172' class='atomlabel'>D</text>
+</g>
+</svg></div><span class='go'>Открыть карточку →</span></a>
+<a class='gcard' href='caffeine.html'><div class='head'><span class='num'>VII</span><span class='title'>«Три метила и пурин»</span></div><div class='sub' style='margin:2px 0 6px'><span class='molchip' style='background:#c9764a'></span>Кофеин • C<sub>8</sub>H<sub>1</sub><sub>0</sub>N<sub>4</sub>O<sub>2</sub> • 52 полос • 54 с</div><div class='thumb'><svg class='structure' viewBox='0 0 334 292' width='200'>
+<g class='frag' data-tag='ring' style='--fragcolor:#43aa8b'><title>кольцо: колебания кольцевого фрагмента молекулы</title>
+<line x1='100' y1='60' x2='148' y2='42' class='bond'/>
+<line x1='148' y1='42' x2='196' y2='60' class='bond'/>
+<line x1='196' y1='60' x2='196' y2='120' class='bond'/>
+<line x1='196' y1='120' x2='148' y2='150' class='bond'/>
+<line x1='148' y1='150' x2='100' y2='120' class='bond'/>
+<line x1='100' y1='120' x2='100' y2='60' class='bond'/>
+<line x1='196' y1='120' x2='196' y2='180' class='bond'/>
+<line x1='196' y1='180' x2='140' y2='208' class='bond'/>
+<line x1='140' y1='208' x2='100' y2='180' class='bond'/>
+<line x1='100' y1='180' x2='196' y2='120' class='bond'/>
+<circle cx='100' cy='60' r='10' fill='#3b5bdb' class='atom'/>
+<text x='100' y='64' class='atomlabel'>N</text>
+<circle cx='148' cy='42' r='10' fill='#2b2b2b' class='atom'/>
+<text x='148' y='46' class='atomlabel'>C</text>
+<circle cx='196' cy='60' r='10' fill='#3b5bdb' class='atom'/>
+<text x='196' y='64' class='atomlabel'>N</text>
+<circle cx='196' cy='120' r='10' fill='#2b2b2b' class='atom'/>
+<text x='196' y='124' class='atomlabel'>C</text>
+<circle cx='148' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='148' y='154' class='atomlabel'>C</text>
+<circle cx='100' cy='120' r='10' fill='#2b2b2b' class='atom'/>
+<text x='100' y='124' class='atomlabel'>C</text>
+<circle cx='196' cy='180' r='10' fill='#3b5bdb' class='atom'/>
+<text x='196' y='184' class='atomlabel'>N</text>
+<circle cx='140' cy='208' r='10' fill='#2b2b2b' class='atom'/>
+<text x='140' y='212' class='atomlabel'>C</text>
+<circle cx='100' cy='180' r='10' fill='#3b5bdb' class='atom'/>
+<text x='100' y='184' class='atomlabel'>N</text>
+</g>
+<g class='frag' data-tag='CH3' style='--fragcolor:#e67e22'><title>метил: метильная группа –CH₃</title>
+<line x1='100' y1='60' x2='52' y2='42' class='bond'/>
+<line x1='196' y1='60' x2='244' y2='42' class='bond'/>
+<line x1='196' y1='180' x2='244' y2='214' class='bond'/>
+<line x1='52' y1='42' x2='28' y2='30' class='bond'/>
+<line x1='52' y1='42' x2='60' y2='14' class='bond'/>
+<line x1='52' y1='42' x2='10' y2='62' class='bond'/>
+<line x1='244' y1='42' x2='276' y2='30' class='bond'/>
+<line x1='244' y1='42' x2='268' y2='74' class='bond'/>
+<line x1='244' y1='42' x2='300' y2='62' class='bond'/>
+<line x1='244' y1='214' x2='288' y2='240' class='bond'/>
+<line x1='244' y1='214' x2='230' y2='262' class='bond'/>
+<line x1='244' y1='214' x2='286' y2='198' class='bond'/>
+<circle cx='52' cy='42' r='10' fill='#2b2b2b' class='atom'/>
+<text x='52' y='46' class='atomlabel'>C</text>
+<circle cx='244' cy='42' r='10' fill='#2b2b2b' class='atom'/>
+<text x='244' y='46' class='atomlabel'>C</text>
+<circle cx='244' cy='214' r='10' fill='#2b2b2b' class='atom'/>
+<text x='244' y='218' class='atomlabel'>C</text>
+<circle cx='28' cy='30' r='10' fill='#8a8a8a' class='atom'/>
+<text x='28' y='34' class='atomlabel'>H</text>
+<circle cx='60' cy='14' r='10' fill='#8a8a8a' class='atom'/>
+<text x='60' y='18' class='atomlabel'>H</text>
+<circle cx='10' cy='62' r='10' fill='#8a8a8a' class='atom'/>
+<text x='10' y='66' class='atomlabel'>H</text>
+<circle cx='276' cy='30' r='10' fill='#8a8a8a' class='atom'/>
+<text x='276' y='34' class='atomlabel'>H</text>
+<circle cx='268' cy='74' r='10' fill='#8a8a8a' class='atom'/>
+<text x='268' y='78' class='atomlabel'>H</text>
+<circle cx='300' cy='62' r='10' fill='#8a8a8a' class='atom'/>
+<text x='300' y='66' class='atomlabel'>H</text>
+<circle cx='288' cy='240' r='10' fill='#8a8a8a' class='atom'/>
+<text x='288' y='244' class='atomlabel'>H</text>
+<circle cx='230' cy='262' r='10' fill='#8a8a8a' class='atom'/>
+<text x='230' y='266' class='atomlabel'>H</text>
+<circle cx='286' cy='198' r='10' fill='#8a8a8a' class='atom'/>
+<text x='286' y='202' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='CO' style='--fragcolor:#c0392b'><title>карбонил: карбонил –C=O (самая сильная полоса у кислот и кетонов)</title>
+<line x1='148' y1='42' x2='148' y2='4' class='bond'/>
+<line x1='148' y1='46' x2='148' y2='8' class='bond'/>
+<line x1='100' y1='120' x2='52' y2='152' class='bond'/>
+<line x1='100' y1='124' x2='52' y2='156' class='bond'/>
+<circle cx='148' cy='42' r='10' fill='#2b2b2b' class='atom'/>
+<text x='148' y='46' class='atomlabel'>C</text>
+<circle cx='148' cy='4' r='10' fill='#c0392b' class='atom'/>
+<text x='148' y='8' class='atomlabel'>O</text>
+<circle cx='100' cy='120' r='10' fill='#2b2b2b' class='atom'/>
+<text x='100' y='124' class='atomlabel'>C</text>
+<circle cx='52' cy='152' r='10' fill='#c0392b' class='atom'/>
+<text x='52' y='156' class='atomlabel'>O</text>
+</g>
+<g class='frag' data-tag='skel' style='--fragcolor:#8d99ae'><title>скелет: скелетные колебания каркаса молекулы (низкие полосы)</title>
+<line x1='100' y1='60' x2='148' y2='42' class='bond'/>
+<line x1='148' y1='42' x2='196' y2='60' class='bond'/>
+<line x1='196' y1='60' x2='196' y2='120' class='bond'/>
+<line x1='196' y1='120' x2='148' y2='150' class='bond'/>
+<line x1='148' y1='150' x2='100' y2='120' class='bond'/>
+<line x1='100' y1='120' x2='100' y2='60' class='bond'/>
+<line x1='196' y1='120' x2='196' y2='180' class='bond'/>
+<line x1='196' y1='180' x2='140' y2='208' class='bond'/>
+<line x1='140' y1='208' x2='100' y2='180' class='bond'/>
+<line x1='100' y1='180' x2='196' y2='120' class='bond'/>
+<line x1='100' y1='60' x2='52' y2='42' class='bond'/>
+<line x1='196' y1='60' x2='244' y2='42' class='bond'/>
+<line x1='196' y1='180' x2='244' y2='214' class='bond'/>
+<circle cx='100' cy='60' r='10' fill='#3b5bdb' class='atom'/>
+<text x='100' y='64' class='atomlabel'>N</text>
+<circle cx='148' cy='42' r='10' fill='#2b2b2b' class='atom'/>
+<text x='148' y='46' class='atomlabel'>C</text>
+<circle cx='196' cy='60' r='10' fill='#3b5bdb' class='atom'/>
+<text x='196' y='64' class='atomlabel'>N</text>
+<circle cx='196' cy='120' r='10' fill='#2b2b2b' class='atom'/>
+<text x='196' y='124' class='atomlabel'>C</text>
+<circle cx='148' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='148' y='154' class='atomlabel'>C</text>
+<circle cx='100' cy='120' r='10' fill='#2b2b2b' class='atom'/>
+<text x='100' y='124' class='atomlabel'>C</text>
+<circle cx='196' cy='180' r='10' fill='#3b5bdb' class='atom'/>
+<text x='196' y='184' class='atomlabel'>N</text>
+<circle cx='140' cy='208' r='10' fill='#2b2b2b' class='atom'/>
+<text x='140' y='212' class='atomlabel'>C</text>
+<circle cx='100' cy='180' r='10' fill='#3b5bdb' class='atom'/>
+<text x='100' y='184' class='atomlabel'>N</text>
+<circle cx='52' cy='42' r='10' fill='#2b2b2b' class='atom'/>
+<text x='52' y='46' class='atomlabel'>C</text>
+<circle cx='244' cy='42' r='10' fill='#2b2b2b' class='atom'/>
+<text x='244' y='46' class='atomlabel'>C</text>
+<circle cx='244' cy='214' r='10' fill='#2b2b2b' class='atom'/>
+<text x='244' y='218' class='atomlabel'>C</text>
+</g>
+</svg></div><span class='go'>Открыть карточку →</span></a>
+<a class='gcard' href='salicylic.html'><div class='head'><span class='num'>VIII</span><span class='title'>«Кольцо и вода»</span></div><div class='sub' style='margin:2px 0 6px'><span class='molchip' style='background:#4a9ebf'></span>Салициловая кислота • C<sub>7</sub>H<sub>6</sub>O<sub>3</sub> • 36 полос • 64 с</div><div class='thumb'><svg class='structure' viewBox='0 0 292 288' width='200'>
+<g class='frag' data-tag='ring' style='--fragcolor:#43aa8b'><title>кольцо: колебания кольцевого фрагмента молекулы</title>
+<line x1='120' y1='90' x2='170' y2='118' class='bond'/>
+<line x1='170' y1='118' x2='170' y2='174' class='bond'/>
+<line x1='170' y1='174' x2='120' y2='202' class='bond'/>
+<line x1='120' y1='202' x2='70' y2='174' class='bond'/>
+<line x1='70' y1='174' x2='70' y2='118' class='bond'/>
+<line x1='70' y1='118' x2='120' y2='90' class='bond'/>
+<circle cx='120' cy='90' r='10' fill='#2b2b2b' class='atom'/>
+<text x='120' y='94' class='atomlabel'>C</text>
+<circle cx='170' cy='118' r='10' fill='#2b2b2b' class='atom'/>
+<text x='170' y='122' class='atomlabel'>C</text>
+<circle cx='170' cy='174' r='10' fill='#2b2b2b' class='atom'/>
+<text x='170' y='178' class='atomlabel'>C</text>
+<circle cx='120' cy='202' r='10' fill='#2b2b2b' class='atom'/>
+<text x='120' y='206' class='atomlabel'>C</text>
+<circle cx='70' cy='174' r='10' fill='#2b2b2b' class='atom'/>
+<text x='70' y='178' class='atomlabel'>C</text>
+<circle cx='70' cy='118' r='10' fill='#2b2b2b' class='atom'/>
+<text x='70' y='122' class='atomlabel'>C</text>
+</g>
+<g class='frag' data-tag='CH' style='--fragcolor:#e9c46a'><title>C–H (аромат): колебания связи C–H</title>
+<line x1='170' y1='174' x2='222' y2='190' class='bond'/>
+<line x1='120' y1='202' x2='120' y2='258' class='bond'/>
+<line x1='70' y1='174' x2='30' y2='196' class='bond'/>
+<line x1='70' y1='118' x2='30' y2='96' class='bond'/>
+<circle cx='170' cy='174' r='10' fill='#2b2b2b' class='atom'/>
+<text x='170' y='178' class='atomlabel'>C</text>
+<circle cx='120' cy='202' r='10' fill='#2b2b2b' class='atom'/>
+<text x='120' y='206' class='atomlabel'>C</text>
+<circle cx='70' cy='174' r='10' fill='#2b2b2b' class='atom'/>
+<text x='70' y='178' class='atomlabel'>C</text>
+<circle cx='70' cy='118' r='10' fill='#2b2b2b' class='atom'/>
+<text x='70' y='122' class='atomlabel'>C</text>
+<circle cx='222' cy='190' r='10' fill='#8a8a8a' class='atom'/>
+<text x='222' y='194' class='atomlabel'>H</text>
+<circle cx='120' cy='258' r='10' fill='#8a8a8a' class='atom'/>
+<text x='120' y='262' class='atomlabel'>H</text>
+<circle cx='30' cy='196' r='10' fill='#8a8a8a' class='atom'/>
+<text x='30' y='200' class='atomlabel'>H</text>
+<circle cx='30' cy='96' r='10' fill='#8a8a8a' class='atom'/>
+<text x='30' y='100' class='atomlabel'>H</text>
+<circle cx='258' cy='66' r='10' fill='#8a8a8a' class='atom'/>
+<text x='258' y='70' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='CO' style='--fragcolor:#c0392b'><title>карбонил: карбонил –C=O (самая сильная полоса у кислот и кетонов)</title>
+<line x1='108' y1='40' x2='58' y2='30' class='bond'/>
+<line x1='108' y1='44' x2='58' y2='34' class='bond'/>
+<circle cx='108' cy='40' r='10' fill='#2b2b2b' class='atom'/>
+<text x='108' y='44' class='atomlabel'>C</text>
+<circle cx='58' cy='30' r='10' fill='#c0392b' class='atom'/>
+<text x='58' y='34' class='atomlabel'>O</text>
+</g>
+<g class='frag' data-tag='C-O' style='--fragcolor:#27ae60'><title>связь C–O: связь –C–O–</title>
+<line x1='108' y1='40' x2='152' y2='26' class='bond'/>
+<circle cx='108' cy='40' r='10' fill='#2b2b2b' class='atom'/>
+<text x='108' y='44' class='atomlabel'>C</text>
+<circle cx='152' cy='26' r='10' fill='#c0392b' class='atom'/>
+<text x='152' y='30' class='atomlabel'>O</text>
+</g>
+<g class='frag' data-tag='OH' style='--fragcolor:#2980b9'><title>гидроксил: гидроксил –O–H</title>
+<line x1='152' y1='26' x2='186' y2='14' class='bond'/>
+<line x1='222' y1='84' x2='258' y2='66' class='bond'/>
+<circle cx='152' cy='26' r='10' fill='#c0392b' class='atom'/>
+<text x='152' y='30' class='atomlabel'>O</text>
+<circle cx='186' cy='14' r='10' fill='#8a8a8a' class='atom'/>
+<text x='186' y='18' class='atomlabel'>H</text>
+<circle cx='222' cy='84' r='10' fill='#c0392b' class='atom'/>
+<text x='222' y='88' class='atomlabel'>O</text>
+<circle cx='258' cy='66' r='10' fill='#8a8a8a' class='atom'/>
+<text x='258' y='70' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='CC' style='--fragcolor:#8e44ad'><title>связь C–C: связь –C–C– углеродного скелета</title>
+<line x1='120' y1='90' x2='108' y2='40' class='bond'/>
+<circle cx='120' cy='90' r='10' fill='#2b2b2b' class='atom'/>
+<text x='120' y='94' class='atomlabel'>C</text>
+<circle cx='108' cy='40' r='10' fill='#2b2b2b' class='atom'/>
+<text x='108' y='44' class='atomlabel'>C</text>
+</g>
+<g class='frag' data-tag='skel' style='--fragcolor:#8d99ae'><title>скелет: скелетные колебания каркаса молекулы (низкие полосы)</title>
+<line x1='120' y1='90' x2='170' y2='118' class='bond'/>
+<line x1='170' y1='118' x2='170' y2='174' class='bond'/>
+<line x1='170' y1='174' x2='120' y2='202' class='bond'/>
+<line x1='120' y1='202' x2='70' y2='174' class='bond'/>
+<line x1='70' y1='174' x2='70' y2='118' class='bond'/>
+<line x1='70' y1='118' x2='120' y2='90' class='bond'/>
+<line x1='120' y1='90' x2='108' y2='40' class='bond'/>
+<circle cx='120' cy='90' r='10' fill='#2b2b2b' class='atom'/>
+<text x='120' y='94' class='atomlabel'>C</text>
+<circle cx='170' cy='118' r='10' fill='#2b2b2b' class='atom'/>
+<text x='170' y='122' class='atomlabel'>C</text>
+<circle cx='170' cy='174' r='10' fill='#2b2b2b' class='atom'/>
+<text x='170' y='178' class='atomlabel'>C</text>
+<circle cx='120' cy='202' r='10' fill='#2b2b2b' class='atom'/>
+<text x='120' y='206' class='atomlabel'>C</text>
+<circle cx='70' cy='174' r='10' fill='#2b2b2b' class='atom'/>
+<text x='70' y='178' class='atomlabel'>C</text>
+<circle cx='70' cy='118' r='10' fill='#2b2b2b' class='atom'/>
+<text x='70' y='122' class='atomlabel'>C</text>
+<circle cx='108' cy='40' r='10' fill='#2b2b2b' class='atom'/>
+<text x='108' y='44' class='atomlabel'>C</text>
+</g>
+</svg></div><span class='go'>Открыть карточку →</span></a>
+<a class='gcard' href='ethanol.html'><div class='head'><span class='num'>IX</span><span class='title'>«Тёплое дыхание»</span></div><div class='sub' style='margin:2px 0 6px'><span class='molchip' style='background:#b06abf'></span>Этанол • C<sub>2</sub>H<sub>6</sub>O • 19 полос • 62 с</div><div class='thumb'><svg class='structure' viewBox='0 0 290 216' width='200'>
+<g class='frag' data-tag='CH3' style='--fragcolor:#e67e22'><title>метил: метильная группа –CH₃</title>
+<line x1='70' y1='150' x2='150' y2='150' class='bond'/>
+<line x1='70' y1='150' x2='36' y2='120' class='bond'/>
+<line x1='70' y1='150' x2='36' y2='180' class='bond'/>
+<line x1='70' y1='150' x2='95' y2='105' class='bond'/>
+<line x1='150' y1='150' x2='150' y2='105' class='bond'/>
+<line x1='150' y1='150' x2='196' y2='186' class='bond'/>
+<circle cx='70' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='70' y='154' class='atomlabel'>C</text>
+<circle cx='150' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='150' y='154' class='atomlabel'>C</text>
+<circle cx='36' cy='120' r='10' fill='#8a8a8a' class='atom'/>
+<text x='36' y='124' class='atomlabel'>H</text>
+<circle cx='36' cy='180' r='10' fill='#8a8a8a' class='atom'/>
+<text x='36' y='184' class='atomlabel'>H</text>
+<circle cx='95' cy='105' r='10' fill='#8a8a8a' class='atom'/>
+<text x='95' y='109' class='atomlabel'>H</text>
+<circle cx='150' cy='105' r='10' fill='#8a8a8a' class='atom'/>
+<text x='150' y='109' class='atomlabel'>H</text>
+<circle cx='196' cy='186' r='10' fill='#8a8a8a' class='atom'/>
+<text x='196' y='190' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='C-O' style='--fragcolor:#27ae60'><title>связь C–O: связь –C–O–</title>
+<line x1='150' y1='150' x2='210' y2='150' class='bond'/>
+<circle cx='150' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='150' y='154' class='atomlabel'>C</text>
+<circle cx='210' cy='150' r='10' fill='#c0392b' class='atom'/>
+<text x='210' y='154' class='atomlabel'>O</text>
+</g>
+<g class='frag' data-tag='OH' style='--fragcolor:#2980b9'><title>гидроксил: гидроксил –O–H</title>
+<line x1='210' y1='150' x2='256' y2='118' class='bond'/>
+<circle cx='210' cy='150' r='10' fill='#c0392b' class='atom'/>
+<text x='210' y='154' class='atomlabel'>O</text>
+<circle cx='256' cy='118' r='10' fill='#8a8a8a' class='atom'/>
+<text x='256' y='122' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='CC' style='--fragcolor:#8e44ad'><title>связь C–C: связь –C–C– углеродного скелета</title>
+<line x1='70' y1='150' x2='150' y2='150' class='bond'/>
+<circle cx='70' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='70' y='154' class='atomlabel'>C</text>
+<circle cx='150' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='150' y='154' class='atomlabel'>C</text>
+</g>
+<g class='frag' data-tag='skel' style='--fragcolor:#8d99ae'><title>скелет: скелетные колебания каркаса молекулы (низкие полосы)</title>
+<line x1='70' y1='150' x2='150' y2='150' class='bond'/>
+<line x1='150' y1='150' x2='210' y2='150' class='bond'/>
+<circle cx='70' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='70' y='154' class='atomlabel'>C</text>
+<circle cx='150' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='150' y='154' class='atomlabel'>C</text>
+<circle cx='210' cy='150' r='10' fill='#c0392b' class='atom'/>
+<text x='210' y='154' class='atomlabel'>O</text>
+</g>
+</svg></div><span class='go'>Открыть карточку →</span></a>
+<a class='gcard' href='acetic_acid.html'><div class='head'><span class='num'>VI</span><span class='title'>«Хор двух фрагментов»</span></div><div class='sub' style='margin:2px 0 6px'><span class='molchip' style='background:#d9c04a'></span>Уксусная кислота • C<sub>2</sub>H<sub>4</sub>O<sub>2</sub> • 17 полос • 96 с</div><div class='thumb'><svg class='structure' viewBox='0 0 270 238' width='200'>
+<g class='frag' data-tag='CH3' style='--fragcolor:#e67e22'><title>метил: метильная группа –CH₃</title>
+<line x1='70' y1='150' x2='32' y2='122' class='bond'/>
+<line x1='70' y1='150' x2='32' y2='178' class='bond'/>
+<line x1='70' y1='150' x2='86' y2='100' class='bond'/>
+<circle cx='70' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='70' y='154' class='atomlabel'>C</text>
+<circle cx='32' cy='122' r='10' fill='#8a8a8a' class='atom'/>
+<text x='32' y='126' class='atomlabel'>H</text>
+<circle cx='32' cy='178' r='10' fill='#8a8a8a' class='atom'/>
+<text x='32' y='182' class='atomlabel'>H</text>
+<circle cx='86' cy='100' r='10' fill='#8a8a8a' class='atom'/>
+<text x='86' y='104' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='CO' style='--fragcolor:#c0392b'><title>карбонил: карбонил –C=O (самая сильная полоса у кислот и кетонов)</title>
+<line x1='150' y1='150' x2='196' y2='112' class='bond'/>
+<line x1='150' y1='154' x2='196' y2='116' class='bond'/>
+<circle cx='150' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='150' y='154' class='atomlabel'>C</text>
+<circle cx='196' cy='112' r='10' fill='#c0392b' class='atom'/>
+<text x='196' y='116' class='atomlabel'>O</text>
+</g>
+<g class='frag' data-tag='C-O' style='--fragcolor:#27ae60'><title>связь C–O: связь –C–O–</title>
+<line x1='150' y1='150' x2='196' y2='188' class='bond'/>
+<circle cx='150' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='150' y='154' class='atomlabel'>C</text>
+<circle cx='196' cy='188' r='10' fill='#c0392b' class='atom'/>
+<text x='196' y='192' class='atomlabel'>O</text>
+</g>
+<g class='frag' data-tag='OH' style='--fragcolor:#2980b9'><title>гидроксил: гидроксил –O–H</title>
+<line x1='196' y1='188' x2='236' y2='208' class='bond'/>
+<circle cx='196' cy='188' r='10' fill='#c0392b' class='atom'/>
+<text x='196' y='192' class='atomlabel'>O</text>
+<circle cx='236' cy='208' r='10' fill='#8a8a8a' class='atom'/>
+<text x='236' y='212' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='CC' style='--fragcolor:#8e44ad'><title>связь C–C: связь –C–C– углеродного скелета</title>
+<line x1='70' y1='150' x2='150' y2='150' class='bond'/>
+<circle cx='70' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='70' y='154' class='atomlabel'>C</text>
+<circle cx='150' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='150' y='154' class='atomlabel'>C</text>
+</g>
+<g class='frag' data-tag='COO' style='--fragcolor:#16a085'><title>карбоксилат: карбоксилатная группа –C(=O)–O–</title>
+<circle cx='150' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='150' y='154' class='atomlabel'>C</text>
+<circle cx='196' cy='112' r='10' fill='#c0392b' class='atom'/>
+<text x='196' y='116' class='atomlabel'>O</text>
+<circle cx='196' cy='188' r='10' fill='#c0392b' class='atom'/>
+<text x='196' y='192' class='atomlabel'>O</text>
+</g>
+<g class='frag' data-tag='CCO' style='--fragcolor:#d35400'><title>скелет C–C–O: скелетный фрагмент –C–C–O–</title>
+<circle cx='70' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='70' y='154' class='atomlabel'>C</text>
+<circle cx='150' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='150' y='154' class='atomlabel'>C</text>
+<circle cx='196' cy='188' r='10' fill='#c0392b' class='atom'/>
+<text x='196' y='192' class='atomlabel'>O</text>
+</g>
+</svg></div><span class='go'>Открыть карточку →</span></a>
+  </div>
+
+  <footer>
+    Источники: <a href='https://webbook.nist.gov/cgi/cbook.cgi?ID=C67641&Mask=800'>acetone</a>, <a href='https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Mask=800'>methane</a>, <a href='https://webbook.nist.gov/cgi/cbook.cgi?ID=C50000&Mask=800'>formaldehyde</a>, <a href='https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=800'>water</a>, <a href='https://webbook.nist.gov/cgi/cbook.cgi?ID=C7789200&Mask=800'>heavy_water</a>, <a href='https://webbook.nist.gov/cgi/cbook.cgi?ID=C64197&Mask=800'>acetic_acid</a><br>
+    Все звуки синтезированы этим проектом (NumPy/SciPy + FluidSynth, свободный банк
+    MuseScore General). Записи распространяются на условиях, выбранных автором;
+    ничего не публикуется автоматически.<br>
+    Собрано 14.12.2026 00:26
+  </footer>
+</main>
+</body>
+</html>

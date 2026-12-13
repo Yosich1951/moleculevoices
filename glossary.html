@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Словарь • От спектра к звуку</title>
+<style>
+:root {
+  --bg: #0e1014; --card: rgba(255, 255, 255, .045); --card2: rgba(255, 255, 255, .07);
+  --line: rgba(255, 255, 255, .09); --text: #eceae6; --muted: #9aa0a8;
+  --accent: #d99a4e; --accent2: #d96f4e;
+  --grad: linear-gradient(135deg, #ecb264, #d96f4e);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--text);
+  font: 16px/1.55 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(217, 154, 78, .16), transparent 60%),
+    radial-gradient(800px 520px at 96% 4%, rgba(110, 150, 200, .13), transparent 60%),
+    #0e1014;
+  background-attachment: fixed;
+}
+main { max-width: 1100px; margin: 0 auto; padding: 26px 20px 60px; }
+h1 {
+  font-size: clamp(30px, 4vw, 42px); margin: 6px 0 6px; letter-spacing: .2px;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text;
+  color: transparent; display: inline-block;
+}
+h2 { font-size: 20px; margin: 30px 0 12px; }
+h3 { font-size: 15px; margin: 0 0 8px; color: var(--muted); text-transform: uppercase;
+  letter-spacing: .8px; }
+.sub { color: var(--muted); font-size: 14.5px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button {
+  font: inherit; padding: 10px 17px; border-radius: 11px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card2); color: var(--text);
+  transition: border-color .2s ease, transform .15s ease, box-shadow .2s ease;
+}
+button:hover { border-color: rgba(217, 154, 78, .6); }
+button.big { font-size: 16px; padding: 12px 20px; min-height: 48px; }
+button.primary {
+  background: var(--grad); border: none; color: #17130c; font-weight: 600;
+  box-shadow: 0 6px 18px rgba(217, 130, 78, .3);
+}
+button.primary:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(217, 130, 78, .4); }
+.note {
+  background: var(--card); border-left: 3px solid var(--accent); border-radius: 10px;
+  padding: 11px 15px; margin: 10px 0; font-size: 14.5px;
+  border-top: 1px solid var(--line); border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.note b { color: var(--accent); }
+details { border: 1px solid var(--line); border-radius: 11px; padding: 10px 16px;
+  margin: 10px 0; background: var(--card); }
+details summary { cursor: pointer; font-weight: 600; }
+table.bands { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+table.bands th, table.bands td { text-align: left; padding: 6px 10px;
+  border-bottom: 1px solid var(--line); }
+table.bands th { color: var(--muted); font-weight: 600; }
+td.freq { font-variant-numeric: tabular-nums; }
+.intro-slot { border: 1px dashed rgba(255, 255, 255, .18); border-radius: 11px;
+  padding: 11px 15px; margin: 10px 0; font-size: 14px; color: var(--muted); }
+footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
+  font-size: 13px; color: var(--muted); }
+
+/* --- new-year badge --- */
+.nybadge {
+  display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px;
+  border-radius: 999px; margin: 4px 0 6px; font-size: 14.5px; color: #f2ddbb;
+  background: rgba(217, 154, 78, .1); border: 1px solid rgba(217, 154, 78, .45);
+}
+.nybadge .sparkle { animation: sparkle 1.6s ease-in-out infinite; }
+@keyframes sparkle { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+
+/* --- snowfall --- */
+
+/* --- gallery --- */
+.hero {
+  position: relative; overflow: hidden; padding: 26px 26px 24px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  margin: 14px 0 8px; backdrop-filter: blur(6px);
+}
+.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px; }
+.gcard {
+  display: block; background: var(--card); border: 1px solid var(--line);
+  border-radius: 16px; padding: 16px 18px; color: var(--text);
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+}
+.gcard:hover { border-color: rgba(217, 154, 78, .65); transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .4); }
+.gcard .head { display: flex; gap: 10px; align-items: baseline; }
+.gcard .num { color: var(--accent); font-weight: 700; }
+.gcard .title { font-size: 18px; font-weight: 700; }
+.gcard .thumb { margin: 10px 0 6px; background: #fbfaf7; border-radius: 12px;
+  padding: 6px; }
+.gcard .thumb svg .bond { stroke: #5f6b76; }
+.gcard .thumb svg .atomlabel { fill: #fff; }
+.gcard .go { color: var(--accent); font-size: 14px; }
+.gcard .molchip { display: inline-block; width: 11px; height: 11px;
+  border-radius: 3px; margin-right: 6px; }
+
+/* --- molecule card page --- */
+.topbar { display: flex; justify-content: space-between; gap: 12px;
+  align-items: center; flex-wrap: wrap; margin-bottom: 0; }
+.navbtns { display: flex; gap: 10px; flex-wrap: wrap; }
+.ny-layers { position: relative; height: 240px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  overflow: hidden; backdrop-filter: blur(6px); }
+.ny-layers .layer { position: absolute; }
+.snow-layer { inset: 0; z-index: 1; }
+.flake { position: absolute; top: -14px; color: rgba(255, 255, 255, .5);
+  animation: fall linear infinite; pointer-events: none; user-select: none; }
+@keyframes fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  82% { opacity: .55; }
+  100% { transform: translateY(228px) rotate(40deg); opacity: 0; }
+}
+.hat { z-index: 2; right: 26px; top: -6px; width: 200px; height: auto;
+  animation: nyswing 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes nyswing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+.greet { z-index: 3; left: 26px; top: 96px; font-size: 22px; color: #f2ddbb;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+@keyframes nyswing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.chip {
+  font-size: 13px; border: 1px solid var(--line); background: var(--card2);
+  color: var(--text); border-radius: 999px; padding: 6px 14px; cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.chip.active {
+  background: var(--grad); border-color: transparent; color: #17130c; font-weight: 600;
+}
+.chip.meta { cursor: default; color: var(--muted); }
+.molchip { display: inline-block; width: 11px; height: 11px; border-radius: 3px;
+  margin-right: 6px; }
+.transport { display: flex; gap: 14px; align-items: center; margin: 12px 0 6px; }
+.playbtn {
+  width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--grad); color: #17130c; font-size: 22px; flex: 0 0 60px;
+  box-shadow: 0 8px 22px rgba(217, 130, 78, .35);
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+.playbtn:hover { transform: scale(1.05); }
+.playbtn:active { transform: scale(.97); }
+.trackbar { flex: 1; height: 10px; background: var(--card2); border-radius: 5px;
+  cursor: pointer; position: relative; }
+.trackbar .fill {
+  position: absolute; inset: 0 auto 0 0; width: 0%; background: var(--grad);
+  border-radius: 5px;
+}
+.time { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted);
+  min-width: 96px; text-align: right; }
+.trackname { font-size: 14px; color: #7aa6c2; margin-bottom: 2px; }
+.grid { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(320px, 1fr);
+  gap: 18px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 16px; backdrop-filter: blur(6px);
+}
+.panel h3 { color: var(--muted); font-size: 12.5px; text-transform: uppercase;
+  letter-spacing: .8px; }
+.whitebox { background: #fcfbf8; border-radius: 14px; padding: 12px 14px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .04); }
+.structureBox { flex: 0 0 300px; }
+.structure .bond { stroke: #5f6b76; stroke-width: 2; stroke-linecap: round;
+  transition: stroke .25s ease; }
+.structure .atom { stroke: #4a4a4a; stroke-width: 1; transition: fill .25s ease; }
+.structure .atomlabel { text-anchor: middle; fill: #ffffff; font-size: 11px;
+  font-weight: 700; pointer-events: none; }
+.structure .frag { transition: transform .35s ease; transform-box: fill-box;
+  transform-origin: center; cursor: pointer; }
+.structure .frag.singing { animation: breathe 1.15s ease-in-out infinite; }
+.structure .frag.singing .atom { fill: var(--fragcolor); stroke: #222; }
+.structure .frag.singing .atomlabel { fill: #fff; }
+.structure .frag.singing .bond { stroke: var(--fragcolor); stroke-width: 3.5; }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.legendchips { display: flex; gap: 7px; flex-wrap: wrap; margin: 8px 0; }
+.chip.legend { background: #fff; color: #333; border: 1.5px solid var(--chipcolor);
+  transition: background .2s ease, color .2s ease; }
+.chip.legend.active { background: var(--chipcolor); color: #fff; }
+.bandchart .bar { cursor: pointer; opacity: .82; transition: opacity .2s ease,
+  stroke .2s ease; }
+.bandchart .bar.singing { opacity: 1; stroke: #17130c; stroke-width: 2; }
+.bandchart .axisline { stroke: #b9b9b3; }
+.bandchart .ticktext { fill: #5a5a5a; font-size: 13px; }
+.bandchart .ticktext.unit { font-size: 14px; font-weight: 600; fill: #333; }
+audio.full { width: 100%; height: 40px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="topbar">
+    <h1>От спектра к звуку</h1>
+    <div class="navbtns">
+      <button class="big" onclick="location.href='index.html'">Галерея</button>
+      <button class="big" onclick="location.href='how.html'">Как это устроено</button>
+      <button class="big" onclick="location.href='glossary.html'">Словарь</button>
+    </div>
+  </div>
+
+  <h1>Словарь</h1>
+  <div class="note"><b>Полоса (мода).</b> Одно нормальное колебание молекулы —
+  её «голос». Номер моды значим только вместе с молекулой.</div>
+  <div class="note"><b>См⁻¹ и Гц.</b> Волновое число — единица спектроскопии;
+  в музыке превращается в частоту по правилу ×0,19.</div>
+  <div class="note"><b>Сухая тема.</b> Все полосы молекулы по возрастанию частот,
+  без фразировки — «визитная карточка» молекулы.</div>
+  <div class="note"><b>Вертикаль (аккорд).</b> Несколько полос фрагмента звучат
+  одновременно: арфа перебирает их, струнные берут вместе.</div>
+  <div class="note"><b>Обход структуры.</b> Движение пьесы по графу молекулы:
+  фрагменты — узлы, переход звучит полосой связи, кода возвращается к старту.</div>
+  <div class="note"><b>Маятник.</b> Движение качелями между крайней низкой и
+  крайней высокой полосами; средние полосы присоединяются на поздних качаниях.</div>
+  <div class="note"><b>Унисон.</b> Две моды с совпадающей частотой (например,
+  симметричная и асимметричная деформация) звучат вместе — физика совпадения.</div>
+  <div class="note"><b>Минимализм.</b> Вариант для молекул с малым числом полос:
+  длинные ноты, много воздуха, один вертикальный аккорд.</div>
+  <div class="note"><b>Рубрикатор.</b> Правила «свойство молекулы → вариант
+  движения». Состав линейки определяют свойства, похожие варианты отсеиваются
+  метрикой.</div>
+  <h2>Типы колебаний</h2>
+  <div class="note"><b>Валентные.</b> Связи растягиваются и сжимаются вдоль —
+  атомы удаляются и сближаются.</div>
+  <div class="note"><b>Деформационные.</b> Меняются углы между связями. Их виды:
+  <b>ножничные</b> (атомы сходятся и расходятся, как лезвия ножниц),
+  <b>маятниковые</b> (группа качается в плоскости молекулы),
+  <b>веерные</b> (атомы качаются из плоскости, как веер),
+  <b>крутильные</b> (вращение вокруг связи).</div>
+  <div class="note"><b>Скелетные.</b> Колебания углеродного скелета — в них молекула
+  звучит «вся целиком»; часто это низкие полосы спектра.</div>
+  <footer>Открыть: <a href="index.html">галерея</a> • <a href="how.html">как это устроено</a> • <a href="цикл.html">цикл подряд</a></footer>
+</main>
+</body>
+</html>

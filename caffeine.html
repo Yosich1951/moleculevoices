@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VII Кофеин • От спектра к звуку</title>
+<style>
+:root {
+  --bg: #0e1014; --card: rgba(255, 255, 255, .045); --card2: rgba(255, 255, 255, .07);
+  --line: rgba(255, 255, 255, .09); --text: #eceae6; --muted: #9aa0a8;
+  --accent: #d99a4e; --accent2: #d96f4e;
+  --grad: linear-gradient(135deg, #ecb264, #d96f4e);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--text);
+  font: 16px/1.55 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(217, 154, 78, .16), transparent 60%),
+    radial-gradient(800px 520px at 96% 4%, rgba(110, 150, 200, .13), transparent 60%),
+    #0e1014;
+  background-attachment: fixed;
+}
+main { max-width: 1100px; margin: 0 auto; padding: 26px 20px 60px; }
+h1 {
+  font-size: clamp(30px, 4vw, 42px); margin: 6px 0 6px; letter-spacing: .2px;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text;
+  color: transparent; display: inline-block;
+}
+h2 { font-size: 20px; margin: 30px 0 12px; }
+h3 { font-size: 15px; margin: 0 0 8px; color: var(--muted); text-transform: uppercase;
+  letter-spacing: .8px; }
+.sub { color: var(--muted); font-size: 14.5px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button {
+  font: inherit; padding: 10px 17px; border-radius: 11px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card2); color: var(--text);
+  transition: border-color .2s ease, transform .15s ease, box-shadow .2s ease;
+}
+button:hover { border-color: rgba(217, 154, 78, .6); }
+button.big { font-size: 16px; padding: 12px 20px; min-height: 48px; }
+button.primary {
+  background: var(--grad); border: none; color: #17130c; font-weight: 600;
+  box-shadow: 0 6px 18px rgba(217, 130, 78, .3);
+}
+button.primary:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(217, 130, 78, .4); }
+.note {
+  background: var(--card); border-left: 3px solid var(--accent); border-radius: 10px;
+  padding: 11px 15px; margin: 10px 0; font-size: 14.5px;
+  border-top: 1px solid var(--line); border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.note b { color: var(--accent); }
+details { border: 1px solid var(--line); border-radius: 11px; padding: 10px 16px;
+  margin: 10px 0; background: var(--card); }
+details summary { cursor: pointer; font-weight: 600; }
+table.bands { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+table.bands th, table.bands td { text-align: left; padding: 6px 10px;
+  border-bottom: 1px solid var(--line); }
+table.bands th { color: var(--muted); font-weight: 600; }
+td.freq { font-variant-numeric: tabular-nums; }
+.intro-slot { border: 1px dashed rgba(255, 255, 255, .18); border-radius: 11px;
+  padding: 11px 15px; margin: 10px 0; font-size: 14px; color: var(--muted); }
+footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
+  font-size: 13px; color: var(--muted); }
+
+/* --- new-year badge --- */
+.nybadge {
+  display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px;
+  border-radius: 999px; margin: 4px 0 6px; font-size: 14.5px; color: #f2ddbb;
+  background: rgba(217, 154, 78, .1); border: 1px solid rgba(217, 154, 78, .45);
+}
+.nybadge .sparkle { animation: sparkle 1.6s ease-in-out infinite; }
+@keyframes sparkle { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+
+/* --- snowfall --- */
+
+/* --- gallery --- */
+.hero {
+  position: relative; overflow: hidden; padding: 26px 26px 24px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  margin: 14px 0 8px; backdrop-filter: blur(6px);
+}
+.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px; }
+.gcard {
+  display: block; background: var(--card); border: 1px solid var(--line);
+  border-radius: 16px; padding: 16px 18px; color: var(--text);
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+}
+.gcard:hover { border-color: rgba(217, 154, 78, .65); transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .4); }
+.gcard .head { display: flex; gap: 10px; align-items: baseline; }
+.gcard .num { color: var(--accent); font-weight: 700; }
+.gcard .title { font-size: 18px; font-weight: 700; }
+.gcard .thumb { margin: 10px 0 6px; background: #fbfaf7; border-radius: 12px;
+  padding: 6px; }
+.gcard .thumb svg .bond { stroke: #5f6b76; }
+.gcard .thumb svg .atomlabel { fill: #fff; }
+.gcard .go { color: var(--accent); font-size: 14px; }
+.gcard .molchip { display: inline-block; width: 11px; height: 11px;
+  border-radius: 3px; margin-right: 6px; }
+
+/* --- molecule card page --- */
+.topbar { display: flex; justify-content: space-between; gap: 12px;
+  align-items: center; flex-wrap: wrap; margin-bottom: 0; }
+.navbtns { display: flex; gap: 10px; flex-wrap: wrap; }
+.ny-layers { position: relative; height: 240px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  overflow: hidden; backdrop-filter: blur(6px); }
+.ny-layers .layer { position: absolute; }
+.snow-layer { inset: 0; z-index: 1; }
+.flake { position: absolute; top: -14px; color: rgba(255, 255, 255, .5);
+  animation: fall linear infinite; pointer-events: none; user-select: none; }
+@keyframes fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  82% { opacity: .55; }
+  100% { transform: translateY(228px) rotate(40deg); opacity: 0; }
+}
+.hat { z-index: 2; right: 26px; top: -6px; width: 200px; height: auto;
+  animation: nyswing 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes nyswing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+.greet { z-index: 3; left: 26px; top: 96px; font-size: 22px; color: #f2ddbb;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+@keyframes nyswing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.chip {
+  font-size: 13px; border: 1px solid var(--line); background: var(--card2);
+  color: var(--text); border-radius: 999px; padding: 6px 14px; cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.chip.active {
+  background: var(--grad); border-color: transparent; color: #17130c; font-weight: 600;
+}
+.chip.meta { cursor: default; color: var(--muted); }
+.molchip { display: inline-block; width: 11px; height: 11px; border-radius: 3px;
+  margin-right: 6px; }
+.transport { display: flex; gap: 14px; align-items: center; margin: 12px 0 6px; }
+.playbtn {
+  width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--grad); color: #17130c; font-size: 22px; flex: 0 0 60px;
+  box-shadow: 0 8px 22px rgba(217, 130, 78, .35);
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+.playbtn:hover { transform: scale(1.05); }
+.playbtn:active { transform: scale(.97); }
+.trackbar { flex: 1; height: 10px; background: var(--card2); border-radius: 5px;
+  cursor: pointer; position: relative; }
+.trackbar .fill {
+  position: absolute; inset: 0 auto 0 0; width: 0%; background: var(--grad);
+  border-radius: 5px;
+}
+.time { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted);
+  min-width: 96px; text-align: right; }
+.trackname { font-size: 14px; color: #7aa6c2; margin-bottom: 2px; }
+.grid { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(320px, 1fr);
+  gap: 18px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 16px; backdrop-filter: blur(6px);
+}
+.panel h3 { color: var(--muted); font-size: 12.5px; text-transform: uppercase;
+  letter-spacing: .8px; }
+.whitebox { background: #fcfbf8; border-radius: 14px; padding: 12px 14px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .04); }
+.structureBox { flex: 0 0 300px; }
+.structure .bond { stroke: #5f6b76; stroke-width: 2; stroke-linecap: round;
+  transition: stroke .25s ease; }
+.structure .atom { stroke: #4a4a4a; stroke-width: 1; transition: fill .25s ease; }
+.structure .atomlabel { text-anchor: middle; fill: #ffffff; font-size: 11px;
+  font-weight: 700; pointer-events: none; }
+.structure .frag { transition: transform .35s ease; transform-box: fill-box;
+  transform-origin: center; cursor: pointer; }
+.structure .frag.singing { animation: breathe 1.15s ease-in-out infinite; }
+.structure .frag.singing .atom { fill: var(--fragcolor); stroke: #222; }
+.structure .frag.singing .atomlabel { fill: #fff; }
+.structure .frag.singing .bond { stroke: var(--fragcolor); stroke-width: 3.5; }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.legendchips { display: flex; gap: 7px; flex-wrap: wrap; margin: 8px 0; }
+.chip.legend { background: #fff; color: #333; border: 1.5px solid var(--chipcolor);
+  transition: background .2s ease, color .2s ease; }
+.chip.legend.active { background: var(--chipcolor); color: #fff; }
+.bandchart .bar { cursor: pointer; opacity: .82; transition: opacity .2s ease,
+  stroke .2s ease; }
+.bandchart .bar.singing { opacity: 1; stroke: #17130c; stroke-width: 2; }
+.bandchart .axisline { stroke: #b9b9b3; }
+.bandchart .ticktext { fill: #5a5a5a; font-size: 13px; }
+.bandchart .ticktext.unit { font-size: 14px; font-weight: 600; fill: #333; }
+audio.full { width: 100%; height: 40px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="topbar">
+    <h1>От спектра к звуку</h1>
+    <div class="navbtns">
+      <button class="big" onclick="location.href='index.html'">Галерея</button>
+      <button class="big" onclick="location.href='how.html'">Как это устроено</button>
+      <button class="big" onclick="location.href='glossary.html'">Словарь</button>
+    </div>
+  </div>
+
+  <section class="card" id="card" data-tracks="[{&quot;label&quot;: &quot;Сухая тема&quot;, &quot;src&quot;: &quot;audio/caffeine_theme.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 1.0, &quot;e&quot;: 2.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}, {&quot;s&quot;: 2.6, &quot;e&quot;: 4.2, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 4.2, &quot;e&quot;: 5.8, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 5.8, &quot;e&quot;: 7.4, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 7.4, &quot;e&quot;: 9.0, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 9.0, &quot;e&quot;: 10.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 6}, {&quot;s&quot;: 10.6, &quot;e&quot;: 12.2, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 7}, {&quot;s&quot;: 12.2, &quot;e&quot;: 13.8, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 8}, {&quot;s&quot;: 13.8, &quot;e&quot;: 15.4, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 9}, {&quot;s&quot;: 15.4, &quot;e&quot;: 17.0, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 10}, {&quot;s&quot;: 17.0, &quot;e&quot;: 18.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 11}, {&quot;s&quot;: 18.6, &quot;e&quot;: 20.2, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 12}, {&quot;s&quot;: 20.2, &quot;e&quot;: 21.8, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 13}, {&quot;s&quot;: 21.8, &quot;e&quot;: 23.4, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 14}, {&quot;s&quot;: 23.4, &quot;e&quot;: 25.0, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 15}, {&quot;s&quot;: 25.0, &quot;e&quot;: 26.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 16}, {&quot;s&quot;: 26.6, &quot;e&quot;: 28.2, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 17}, {&quot;s&quot;: 28.2, &quot;e&quot;: 29.8, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 18}, {&quot;s&quot;: 29.8, &quot;e&quot;: 31.4, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 19}, {&quot;s&quot;: 31.4, &quot;e&quot;: 33.0, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 20}, {&quot;s&quot;: 33.0, &quot;e&quot;: 34.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 21}, {&quot;s&quot;: 34.6, &quot;e&quot;: 36.2, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 22}, {&quot;s&quot;: 36.2, &quot;e&quot;: 37.8, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 23}, {&quot;s&quot;: 37.8, &quot;e&quot;: 39.4, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 24}, {&quot;s&quot;: 39.4, &quot;e&quot;: 41.0, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 25}, {&quot;s&quot;: 41.0, &quot;e&quot;: 42.6, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 26}, {&quot;s&quot;: 42.6, &quot;e&quot;: 44.2, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 27}, {&quot;s&quot;: 44.2, &quot;e&quot;: 45.8, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 28}, {&quot;s&quot;: 45.8, &quot;e&quot;: 47.4, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 29}, {&quot;s&quot;: 47.4, &quot;e&quot;: 49.0, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 30}, {&quot;s&quot;: 49.0, &quot;e&quot;: 50.6, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 31}, {&quot;s&quot;: 50.6, &quot;e&quot;: 52.2, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 32}, {&quot;s&quot;: 52.2, &quot;e&quot;: 53.8, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 33}, {&quot;s&quot;: 53.8, &quot;e&quot;: 55.4, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 34}, {&quot;s&quot;: 55.4, &quot;e&quot;: 57.0, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 35}, {&quot;s&quot;: 57.0, &quot;e&quot;: 58.6, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 36}, {&quot;s&quot;: 58.6, &quot;e&quot;: 60.2, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 37}, {&quot;s&quot;: 60.2, &quot;e&quot;: 61.8, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 38}, {&quot;s&quot;: 61.8, &quot;e&quot;: 63.4, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 39}, {&quot;s&quot;: 63.4, &quot;e&quot;: 65.0, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 40}, {&quot;s&quot;: 65.0, &quot;e&quot;: 66.6, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 41}, {&quot;s&quot;: 66.6, &quot;e&quot;: 68.2, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 42}, {&quot;s&quot;: 68.2, &quot;e&quot;: 69.8, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 43}, {&quot;s&quot;: 69.8, &quot;e&quot;: 71.4, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 44}, {&quot;s&quot;: 71.4, &quot;e&quot;: 73.0, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 45}, {&quot;s&quot;: 73.0, &quot;e&quot;: 74.6, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 46}, {&quot;s&quot;: 74.6, &quot;e&quot;: 76.2, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 47}, {&quot;s&quot;: 76.2, &quot;e&quot;: 77.8, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 48}, {&quot;s&quot;: 77.8, &quot;e&quot;: 79.4, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 49}, {&quot;s&quot;: 79.4, &quot;e&quot;: 81.0, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 50}, {&quot;s&quot;: 81.0, &quot;e&quot;: 82.6, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 51}, {&quot;s&quot;: 82.6, &quot;e&quot;: 84.2, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 52}], &quot;length_s&quot;: 86.2, &quot;drama&quot;: &quot;Все полосы молекулы по возрастанию частот — «визитная карточка» спектра, без фразировки. Слушать рядом с пьесой: разница и есть работа композитора.&quot;, &quot;movement&quot;: &quot;Линейно по возрастанию частот — единственная линейная дорожка карточки, намеренно.&quot;, &quot;decisions&quot;: &quot;Равная сила атак, шаг 1,6 с, голос I, длительность 1,6 с.&quot;}, {&quot;label&quot;: &quot;Пьеса&quot;, &quot;src&quot;: &quot;audio/caffeine_variant_01_R1_structure.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 1.0, &quot;e&quot;: 1.5, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 42}, {&quot;s&quot;: 1.5, &quot;e&quot;: 2.0, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 43}, {&quot;s&quot;: 2.4, &quot;e&quot;: 5.2, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 42}, {&quot;s&quot;: 2.4, &quot;e&quot;: 5.2, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 43}, {&quot;s&quot;: 6.2, &quot;e&quot;: 6.7, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 22}, {&quot;s&quot;: 6.7, &quot;e&quot;: 7.2, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 23}, {&quot;s&quot;: 7.2, &quot;e&quot;: 7.7, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 24}, {&quot;s&quot;: 7.7, &quot;e&quot;: 8.2, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 25}, {&quot;s&quot;: 8.6, &quot;e&quot;: 11.4, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 22}, {&quot;s&quot;: 8.6, &quot;e&quot;: 11.4, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 23}, {&quot;s&quot;: 8.6, &quot;e&quot;: 11.4, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 24}, {&quot;s&quot;: 8.6, &quot;e&quot;: 11.4, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 25}, {&quot;s&quot;: 12.4, &quot;e&quot;: 12.9, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}, {&quot;s&quot;: 12.9, &quot;e&quot;: 13.4, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 13.4, &quot;e&quot;: 13.9, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 13.9, &quot;e&quot;: 14.4, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 14.8, &quot;e&quot;: 17.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}, {&quot;s&quot;: 14.8, &quot;e&quot;: 17.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 14.8, &quot;e&quot;: 17.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 14.8, &quot;e&quot;: 17.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 18.6, &quot;e&quot;: 19.1, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 44}, {&quot;s&quot;: 19.1, &quot;e&quot;: 19.6, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 45}, {&quot;s&quot;: 19.6, &quot;e&quot;: 20.1, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 46}, {&quot;s&quot;: 20.1, &quot;e&quot;: 20.6, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 47}, {&quot;s&quot;: 21.0, &quot;e&quot;: 23.8, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 44}, {&quot;s&quot;: 21.0, &quot;e&quot;: 23.8, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 45}, {&quot;s&quot;: 21.0, &quot;e&quot;: 23.8, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 46}, {&quot;s&quot;: 21.0, &quot;e&quot;: 23.8, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 47}, {&quot;s&quot;: 24.8, &quot;e&quot;: 25.3, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 44}, {&quot;s&quot;: 25.3, &quot;e&quot;: 25.8, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 45}, {&quot;s&quot;: 25.8, &quot;e&quot;: 26.3, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 46}, {&quot;s&quot;: 26.3, &quot;e&quot;: 26.8, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 47}, {&quot;s&quot;: 27.2, &quot;e&quot;: 30.0, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 44}, {&quot;s&quot;: 27.2, &quot;e&quot;: 30.0, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 45}, {&quot;s&quot;: 27.2, &quot;e&quot;: 30.0, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 46}, {&quot;s&quot;: 27.2, &quot;e&quot;: 30.0, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 47}, {&quot;s&quot;: 31.0, &quot;e&quot;: 31.5, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}, {&quot;s&quot;: 31.5, &quot;e&quot;: 32.0, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 32.0, &quot;e&quot;: 32.5, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 32.5, &quot;e&quot;: 33.0, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 33.4, &quot;e&quot;: 36.2, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}, {&quot;s&quot;: 33.4, &quot;e&quot;: 36.2, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 33.4, &quot;e&quot;: 36.2, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 33.4, &quot;e&quot;: 36.2, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 37.2, &quot;e&quot;: 37.7, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 22}, {&quot;s&quot;: 37.7, &quot;e&quot;: 38.2, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 23}, {&quot;s&quot;: 38.2, &quot;e&quot;: 38.7, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 24}, {&quot;s&quot;: 38.7, &quot;e&quot;: 39.2, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 25}, {&quot;s&quot;: 39.6, &quot;e&quot;: 42.4, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 22}, {&quot;s&quot;: 39.6, &quot;e&quot;: 42.4, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 23}, {&quot;s&quot;: 39.6, &quot;e&quot;: 42.4, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 24}, {&quot;s&quot;: 39.6, &quot;e&quot;: 42.4, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 25}, {&quot;s&quot;: 43.4, &quot;e&quot;: 43.9, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 42}, {&quot;s&quot;: 43.9, &quot;e&quot;: 44.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 43}, {&quot;s&quot;: 44.8, &quot;e&quot;: 47.6, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 42}, {&quot;s&quot;: 44.8, &quot;e&quot;: 47.6, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 43}, {&quot;s&quot;: 49.4, &quot;e&quot;: 52.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}], &quot;length_s&quot;: 53.59999999999999, &quot;drama&quot;: &quot;Тот же материал полос (Кофеин), прочитанный иначе — по правилу рубрикатора «Пьеса».&quot;, &quot;movement&quot;: &quot;Порядок разделов = обход графа молекулы: старт от самой сильной полосы (рейтинг NIST), переход между фрагментами звучит самой полосой связи, обратный проход обогащает стартовый узел, кода возвращает к стартовой ноте.&quot;, &quot;decisions&quot;: &quot;Арпеджио фрагмента → вертикаль; мост — два удара арфы и тихие струнные; шаг арпеджио 0,5 с.&quot;}, {&quot;label&quot;: &quot;Маятник&quot;, &quot;src&quot;: &quot;audio/caffeine_variant_02_R2_pendulum.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 1.0, &quot;e&quot;: 5.0, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}, {&quot;s&quot;: 3.4, &quot;e&quot;: 5.2, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}, {&quot;s&quot;: 6.2, &quot;e&quot;: 8.0, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 52}, {&quot;s&quot;: 8.6, &quot;e&quot;: 10.4, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}, {&quot;s&quot;: 11.4, &quot;e&quot;: 13.2, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 52}, {&quot;s&quot;: 7.1, &quot;e&quot;: 8.5, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 9.5, &quot;e&quot;: 10.9, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 12.3, &quot;e&quot;: 13.7, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 12.3, &quot;e&quot;: 13.7, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 15.4, &quot;e&quot;: 18.8, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 52}, {&quot;s&quot;: 15.4, &quot;e&quot;: 18.8, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 27}, {&quot;s&quot;: 20.9, &quot;e&quot;: 22.3, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 52}, {&quot;s&quot;: 22.2, &quot;e&quot;: 23.6, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 51}, {&quot;s&quot;: 23.5, &quot;e&quot;: 24.9, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 50}, {&quot;s&quot;: 32.8, &quot;e&quot;: 37.8, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}], &quot;length_s&quot;: 38.3, &quot;drama&quot;: &quot;Тот же материал полос (Кофеин), прочитанный иначе — по правилу рубрикатора «Маятник».&quot;, &quot;movement&quot;: &quot;Качели между крайней низкой и крайней высокой полосами; средние полосы присоединяются на поздних качаниях; вертикаль на стыке областей, затухание и тихое возвращение низкой.&quot;, &quot;decisions&quot;: &quot;Шаг качаний 2,4/2,8 с; средние полосы — по одной на качание; возвращение −11 дБ.&quot;}, {&quot;label&quot;: &quot;Хор фрагментов&quot;, &quot;src&quot;: &quot;audio/caffeine_variant_03_R3_chorus.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 1.0, &quot;e&quot;: 1.5, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 42}, {&quot;s&quot;: 1.5, &quot;e&quot;: 2.0, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 43}, {&quot;s&quot;: 2.4, &quot;e&quot;: 5.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 42}, {&quot;s&quot;: 2.4, &quot;e&quot;: 5.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 43}, {&quot;s&quot;: 6.6, &quot;e&quot;: 7.1, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 22}, {&quot;s&quot;: 7.1, &quot;e&quot;: 7.6, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 23}, {&quot;s&quot;: 7.6, &quot;e&quot;: 8.1, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 24}, {&quot;s&quot;: 8.1, &quot;e&quot;: 8.6, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 25}, {&quot;s&quot;: 9.0, &quot;e&quot;: 12.0, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 22}, {&quot;s&quot;: 9.0, &quot;e&quot;: 12.0, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 23}, {&quot;s&quot;: 9.0, &quot;e&quot;: 12.0, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 24}, {&quot;s&quot;: 9.0, &quot;e&quot;: 12.0, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 25}, {&quot;s&quot;: 13.2, &quot;e&quot;: 13.7, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}, {&quot;s&quot;: 13.7, &quot;e&quot;: 14.2, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 14.2, &quot;e&quot;: 14.7, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 14.7, &quot;e&quot;: 15.2, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 15.6, &quot;e&quot;: 18.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}, {&quot;s&quot;: 15.6, &quot;e&quot;: 18.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 15.6, &quot;e&quot;: 18.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 15.6, &quot;e&quot;: 18.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 19.8, &quot;e&quot;: 20.3, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 44}, {&quot;s&quot;: 20.3, &quot;e&quot;: 20.8, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 45}, {&quot;s&quot;: 20.8, &quot;e&quot;: 21.3, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 46}, {&quot;s&quot;: 21.3, &quot;e&quot;: 21.8, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 47}, {&quot;s&quot;: 22.2, &quot;e&quot;: 25.2, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 44}, {&quot;s&quot;: 22.2, &quot;e&quot;: 25.2, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 45}, {&quot;s&quot;: 22.2, &quot;e&quot;: 25.2, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 46}, {&quot;s&quot;: 22.2, &quot;e&quot;: 25.2, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 47}, {&quot;s&quot;: 27.2, &quot;e&quot;: 30.2, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}], &quot;length_s&quot;: 31.2, &quot;drama&quot;: &quot;Тот же материал полос (Кофеин), прочитанный иначе — по правилу рубрикатора «Хор фрагментов».&quot;, &quot;movement&quot;: &quot;Вертикали по тегам-фрагментам: арфа перебирает полосы фрагмента, струнные берут их вместе; порядок фрагментов — от сильнейшего тега к спектрально ближайшему.&quot;, &quot;decisions&quot;: &quot;До 4 голосов в вертикали; шаг арпеджио 0,5 с; завершение — самая низкая полоса молекулы.&quot;}, {&quot;label&quot;: &quot;Кольцо-рефрен&quot;, &quot;src&quot;: &quot;audio/caffeine_variant_04_R7_R7.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 1.0, &quot;e&quot;: 3.6, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 22}, {&quot;s&quot;: 1.15, &quot;e&quot;: 3.75, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 23}, {&quot;s&quot;: 1.3, &quot;e&quot;: 3.9, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 24}, {&quot;s&quot;: 1.45, &quot;e&quot;: 4.05, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 25}, {&quot;s&quot;: 4.4, &quot;e&quot;: 4.9, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}, {&quot;s&quot;: 4.9, &quot;e&quot;: 5.4, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 5.4, &quot;e&quot;: 5.9, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 5.9, &quot;e&quot;: 6.4, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 6.8, &quot;e&quot;: 9.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}, {&quot;s&quot;: 6.8, &quot;e&quot;: 9.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 6.8, &quot;e&quot;: 9.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 6.8, &quot;e&quot;: 9.6, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 10.1, &quot;e&quot;: 12.3, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 22}, {&quot;s&quot;: 10.25, &quot;e&quot;: 12.45, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 23}, {&quot;s&quot;: 10.4, &quot;e&quot;: 12.6, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 24}, {&quot;s&quot;: 13.2, &quot;e&quot;: 13.7, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 42}, {&quot;s&quot;: 13.7, &quot;e&quot;: 14.2, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 43}, {&quot;s&quot;: 14.6, &quot;e&quot;: 17.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 42}, {&quot;s&quot;: 14.6, &quot;e&quot;: 17.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 43}, {&quot;s&quot;: 17.9, &quot;e&quot;: 20.1, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 22}, {&quot;s&quot;: 18.05, &quot;e&quot;: 20.25, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 23}, {&quot;s&quot;: 18.2, &quot;e&quot;: 20.4, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 24}, {&quot;s&quot;: 21.0, &quot;e&quot;: 21.5, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 44}, {&quot;s&quot;: 21.5, &quot;e&quot;: 22.0, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 45}, {&quot;s&quot;: 22.0, &quot;e&quot;: 22.5, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 46}, {&quot;s&quot;: 22.5, &quot;e&quot;: 23.0, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 47}, {&quot;s&quot;: 23.4, &quot;e&quot;: 26.2, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 44}, {&quot;s&quot;: 23.4, &quot;e&quot;: 26.2, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 45}, {&quot;s&quot;: 23.4, &quot;e&quot;: 26.2, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 46}, {&quot;s&quot;: 23.4, &quot;e&quot;: 26.2, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 47}, {&quot;s&quot;: 26.7, &quot;e&quot;: 28.9, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 22}, {&quot;s&quot;: 26.85, &quot;e&quot;: 29.05, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 23}, {&quot;s&quot;: 27.0, &quot;e&quot;: 29.2, &quot;tag&quot;: &quot;ring&quot;, &quot;mode&quot;: 24}, {&quot;s&quot;: 29.8, &quot;e&quot;: 33.8, &quot;tag&quot;: &quot;skel&quot;, &quot;mode&quot;: 1}], &quot;length_s&quot;: 34.800000000000004, &quot;drama&quot;: &quot;Два карбонила (1703 и 1738 см⁻¹ — самые громкие полосы расчёта), три метильные группы и пуриновое ядро. Обход начинается от карбонила — самой сильной полосы, дальше граф ведёт по кольцу и метилам.&quot;, &quot;movement&quot;: &quot;Обход графа: карбонил → кольцо → метилы → скелет, туда и обратно; в «Маятнике» — качели между 54 и 3135 см⁻¹.&quot;, &quot;decisions&quot;: &quot;Абсолютные интенсивности расчёта задают оркестровку по громкости; кольцевой фрагмент звучит рефреном между блоками (вариант «Кольцо-рефрен»); метилы — оранжевые кластеры узкого диапазона.&quot;}]">
+    <div class="head">
+      <span class="num">VII</span>
+      <span class="title">«Три метила и пурин»</span>
+      <span class="sub">C<sub>8</sub>H<sub>1</sub><sub>0</sub>N<sub>4</sub>O<sub>2</sub></span>
+    </div>
+    <div class="chips">
+      <span class="chip meta"><span class="molchip" style="background:#c9764a"></span>Кофеин</span>
+      <span class="chip meta">52 полосы</span>
+      <span class="chip meta">голос I — арфа, голос II — флейта, голос III — струнные</span>
+    </div>
+    <div class="chips" id="trackchips">
+      <button class='chip track' data-index='0'>Сухая тема</button><button class='chip track' data-index='1'>Пьеса</button><button class='chip track' data-index='2'>Маятник</button><button class='chip track' data-index='3'>Хор фрагментов</button><button class='chip track' data-index='4'>Кольцо-рефрен</button>
+    </div>
+    <div class="transport">
+      <button class="playbtn" id="playbtn" aria-label="Играть">&#9654;</button>
+      <div class="trackbar" id="seekbar"><div class="fill" id="fill"></div></div>
+      <span class="time" id="time">0:00 / 0:00</span>
+    </div>
+    <div class="trackname" id="trackname">Сухая тема</div>
+    <audio id="player" class="full" preload="auto" src="audio/caffeine_theme.mp3"></audio>
+
+    <div class="grid">
+      <div class="panel">
+        <h3>Структурная формула — поющие фрагменты «дышат» и окрашиваются</h3>
+        <div class="whitebox structureBox">
+          <svg class='structure' viewBox='0 0 334 292' width='280'>
+<g class='frag' data-tag='ring' style='--fragcolor:#43aa8b'><title>кольцо: колебания кольцевого фрагмента молекулы</title>
+<line x1='100' y1='60' x2='148' y2='42' class='bond'/>
+<line x1='148' y1='42' x2='196' y2='60' class='bond'/>
+<line x1='196' y1='60' x2='196' y2='120' class='bond'/>
+<line x1='196' y1='120' x2='148' y2='150' class='bond'/>
+<line x1='148' y1='150' x2='100' y2='120' class='bond'/>
+<line x1='100' y1='120' x2='100' y2='60' class='bond'/>
+<line x1='196' y1='120' x2='196' y2='180' class='bond'/>
+<line x1='196' y1='180' x2='140' y2='208' class='bond'/>
+<line x1='140' y1='208' x2='100' y2='180' class='bond'/>
+<line x1='100' y1='180' x2='196' y2='120' class='bond'/>
+<circle cx='100' cy='60' r='10' fill='#3b5bdb' class='atom'/>
+<text x='100' y='64' class='atomlabel'>N</text>
+<circle cx='148' cy='42' r='10' fill='#2b2b2b' class='atom'/>
+<text x='148' y='46' class='atomlabel'>C</text>
+<circle cx='196' cy='60' r='10' fill='#3b5bdb' class='atom'/>
+<text x='196' y='64' class='atomlabel'>N</text>
+<circle cx='196' cy='120' r='10' fill='#2b2b2b' class='atom'/>
+<text x='196' y='124' class='atomlabel'>C</text>
+<circle cx='148' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='148' y='154' class='atomlabel'>C</text>
+<circle cx='100' cy='120' r='10' fill='#2b2b2b' class='atom'/>
+<text x='100' y='124' class='atomlabel'>C</text>
+<circle cx='196' cy='180' r='10' fill='#3b5bdb' class='atom'/>
+<text x='196' y='184' class='atomlabel'>N</text>
+<circle cx='140' cy='208' r='10' fill='#2b2b2b' class='atom'/>
+<text x='140' y='212' class='atomlabel'>C</text>
+<circle cx='100' cy='180' r='10' fill='#3b5bdb' class='atom'/>
+<text x='100' y='184' class='atomlabel'>N</text>
+</g>
+<g class='frag' data-tag='CH3' style='--fragcolor:#e67e22'><title>метил: метильная группа –CH₃</title>
+<line x1='100' y1='60' x2='52' y2='42' class='bond'/>
+<line x1='196' y1='60' x2='244' y2='42' class='bond'/>
+<line x1='196' y1='180' x2='244' y2='214' class='bond'/>
+<line x1='52' y1='42' x2='28' y2='30' class='bond'/>
+<line x1='52' y1='42' x2='60' y2='14' class='bond'/>
+<line x1='52' y1='42' x2='10' y2='62' class='bond'/>
+<line x1='244' y1='42' x2='276' y2='30' class='bond'/>
+<line x1='244' y1='42' x2='268' y2='74' class='bond'/>
+<line x1='244' y1='42' x2='300' y2='62' class='bond'/>
+<line x1='244' y1='214' x2='288' y2='240' class='bond'/>
+<line x1='244' y1='214' x2='230' y2='262' class='bond'/>
+<line x1='244' y1='214' x2='286' y2='198' class='bond'/>
+<circle cx='52' cy='42' r='10' fill='#2b2b2b' class='atom'/>
+<text x='52' y='46' class='atomlabel'>C</text>
+<circle cx='244' cy='42' r='10' fill='#2b2b2b' class='atom'/>
+<text x='244' y='46' class='atomlabel'>C</text>
+<circle cx='244' cy='214' r='10' fill='#2b2b2b' class='atom'/>
+<text x='244' y='218' class='atomlabel'>C</text>
+<circle cx='28' cy='30' r='10' fill='#8a8a8a' class='atom'/>
+<text x='28' y='34' class='atomlabel'>H</text>
+<circle cx='60' cy='14' r='10' fill='#8a8a8a' class='atom'/>
+<text x='60' y='18' class='atomlabel'>H</text>
+<circle cx='10' cy='62' r='10' fill='#8a8a8a' class='atom'/>
+<text x='10' y='66' class='atomlabel'>H</text>
+<circle cx='276' cy='30' r='10' fill='#8a8a8a' class='atom'/>
+<text x='276' y='34' class='atomlabel'>H</text>
+<circle cx='268' cy='74' r='10' fill='#8a8a8a' class='atom'/>
+<text x='268' y='78' class='atomlabel'>H</text>
+<circle cx='300' cy='62' r='10' fill='#8a8a8a' class='atom'/>
+<text x='300' y='66' class='atomlabel'>H</text>
+<circle cx='288' cy='240' r='10' fill='#8a8a8a' class='atom'/>
+<text x='288' y='244' class='atomlabel'>H</text>
+<circle cx='230' cy='262' r='10' fill='#8a8a8a' class='atom'/>
+<text x='230' y='266' class='atomlabel'>H</text>
+<circle cx='286' cy='198' r='10' fill='#8a8a8a' class='atom'/>
+<text x='286' y='202' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='CO' style='--fragcolor:#c0392b'><title>карбонил: карбонил –C=O (самая сильная полоса у кислот и кетонов)</title>
+<line x1='148' y1='42' x2='148' y2='4' class='bond'/>
+<line x1='148' y1='46' x2='148' y2='8' class='bond'/>
+<line x1='100' y1='120' x2='52' y2='152' class='bond'/>
+<line x1='100' y1='124' x2='52' y2='156' class='bond'/>
+<circle cx='148' cy='42' r='10' fill='#2b2b2b' class='atom'/>
+<text x='148' y='46' class='atomlabel'>C</text>
+<circle cx='148' cy='4' r='10' fill='#c0392b' class='atom'/>
+<text x='148' y='8' class='atomlabel'>O</text>
+<circle cx='100' cy='120' r='10' fill='#2b2b2b' class='atom'/>
+<text x='100' y='124' class='atomlabel'>C</text>
+<circle cx='52' cy='152' r='10' fill='#c0392b' class='atom'/>
+<text x='52' y='156' class='atomlabel'>O</text>
+</g>
+<g class='frag' data-tag='skel' style='--fragcolor:#8d99ae'><title>скелет: скелетные колебания каркаса молекулы (низкие полосы)</title>
+<line x1='100' y1='60' x2='148' y2='42' class='bond'/>
+<line x1='148' y1='42' x2='196' y2='60' class='bond'/>
+<line x1='196' y1='60' x2='196' y2='120' class='bond'/>
+<line x1='196' y1='120' x2='148' y2='150' class='bond'/>
+<line x1='148' y1='150' x2='100' y2='120' class='bond'/>
+<line x1='100' y1='120' x2='100' y2='60' class='bond'/>
+<line x1='196' y1='120' x2='196' y2='180' class='bond'/>
+<line x1='196' y1='180' x2='140' y2='208' class='bond'/>
+<line x1='140' y1='208' x2='100' y2='180' class='bond'/>
+<line x1='100' y1='180' x2='196' y2='120' class='bond'/>
+<line x1='100' y1='60' x2='52' y2='42' class='bond'/>
+<line x1='196' y1='60' x2='244' y2='42' class='bond'/>
+<line x1='196' y1='180' x2='244' y2='214' class='bond'/>
+<circle cx='100' cy='60' r='10' fill='#3b5bdb' class='atom'/>
+<text x='100' y='64' class='atomlabel'>N</text>
+<circle cx='148' cy='42' r='10' fill='#2b2b2b' class='atom'/>
+<text x='148' y='46' class='atomlabel'>C</text>
+<circle cx='196' cy='60' r='10' fill='#3b5bdb' class='atom'/>
+<text x='196' y='64' class='atomlabel'>N</text>
+<circle cx='196' cy='120' r='10' fill='#2b2b2b' class='atom'/>
+<text x='196' y='124' class='atomlabel'>C</text>
+<circle cx='148' cy='150' r='10' fill='#2b2b2b' class='atom'/>
+<text x='148' y='154' class='atomlabel'>C</text>
+<circle cx='100' cy='120' r='10' fill='#2b2b2b' class='atom'/>
+<text x='100' y='124' class='atomlabel'>C</text>
+<circle cx='196' cy='180' r='10' fill='#3b5bdb' class='atom'/>
+<text x='196' y='184' class='atomlabel'>N</text>
+<circle cx='140' cy='208' r='10' fill='#2b2b2b' class='atom'/>
+<text x='140' y='212' class='atomlabel'>C</text>
+<circle cx='100' cy='180' r='10' fill='#3b5bdb' class='atom'/>
+<text x='100' y='184' class='atomlabel'>N</text>
+<circle cx='52' cy='42' r='10' fill='#2b2b2b' class='atom'/>
+<text x='52' y='46' class='atomlabel'>C</text>
+<circle cx='244' cy='42' r='10' fill='#2b2b2b' class='atom'/>
+<text x='244' y='46' class='atomlabel'>C</text>
+<circle cx='244' cy='214' r='10' fill='#2b2b2b' class='atom'/>
+<text x='244' y='218' class='atomlabel'>C</text>
+</g>
+</svg>
+          <div class="legendchips" id="legendchips"><button class='chip legend' data-tag='ring' style='--chipcolor:#43aa8b' title='колебания кольцевого фрагмента молекулы'>кольцо</button><button class='chip legend' data-tag='CH3' style='--chipcolor:#e67e22' title='метильная группа –CH₃'>метил</button><button class='chip legend' data-tag='CO' style='--chipcolor:#c0392b' title='карбонил –C=O (самая сильная полоса у кислот и кетонов)'>карбонил</button><button class='chip legend' data-tag='skel' style='--chipcolor:#8d99ae' title='скелетные колебания каркаса молекулы (низкие полосы)'>скелет</button></div>
+          <div class="sub">Клик по фрагменту или чипу — слушать с его вступления.
+          Во время звучания фрагмент меняет форму и окрашивается в свой цвет.</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Полосы на оси волновых чисел, см⁻¹</h3>
+        <div class="whitebox chartBox">
+          <svg class='bandchart' viewBox='0 0 640 170' width='100%'><line x1='46.0' y1='14' x2='46.0' y2='136' class='axisline'/><text x='46.0' y='160' class='ticktext' text-anchor='middle'>0</text><line x1='211.7' y1='14' x2='211.7' y2='136' class='axisline'/><text x='211.7' y='160' class='ticktext' text-anchor='middle'>1000</text><line x1='377.4' y1='14' x2='377.4' y2='136' class='axisline'/><text x='377.4' y='160' class='ticktext' text-anchor='middle'>2000</text><line x1='543.1' y1='14' x2='543.1' y2='136' class='axisline'/><text x='543.1' y='160' class='ticktext' text-anchor='middle'>3000</text><rect class='bar' data-mode='1' fill='#8d99ae' x='61.1' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 121.33 см⁻¹ • 23.05 Гц</title></rect><rect class='bar' data-mode='2' fill='#8d99ae' x='61.6' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 124.48 см⁻¹ • 23.65 Гц</title></rect><rect class='bar' data-mode='3' fill='#8d99ae' x='66.4' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 153.4 см⁻¹ • 29.15 Гц</title></rect><rect class='bar' data-mode='4' fill='#8d99ae' x='73.9' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 198.61 см⁻¹ • 37.74 Гц</title></rect><rect class='bar' data-mode='5' fill='#8d99ae' x='88.7' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 287.69 см⁻¹ • 54.66 Гц</title></rect><rect class='bar' data-mode='6' fill='#8d99ae' x='97.8' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 342.99 см⁻¹ • 65.17 Гц</title></rect><rect class='bar' data-mode='7' fill='#8d99ae' x='104.5' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 383.14 см⁻¹ • 72.80 Гц</title></rect><rect class='bar' data-mode='8' fill='#8d99ae' x='108.7' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 408.71 см⁻¹ • 77.65 Гц</title></rect><rect class='bar' data-mode='9' fill='#8d99ae' x='112.3' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 430.37 см⁻¹ • 81.77 Гц</title></rect><rect class='bar' data-mode='10' fill='#8d99ae' x='118.3' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 466.36 см⁻¹ • 88.61 Гц</title></rect><rect class='bar' data-mode='11' fill='#8d99ae' x='130.8' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 541.95 см⁻¹ • 102.97 Гц</title></rect><rect class='bar' data-mode='12' fill='#8d99ae' x='140.3' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 599.47 см⁻¹ • 113.90 Гц</title></rect><rect class='bar' data-mode='13' fill='#8d99ae' x='144.9' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 626.83 см⁻¹ • 119.10 Гц</title></rect><rect class='bar' data-mode='14' fill='#8d99ae' x='160.0' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 718.36 см⁻¹ • 136.49 Гц</title></rect><rect class='bar' data-mode='15' fill='#8d99ae' x='161.9' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 729.7 см⁻¹ • 138.64 Гц</title></rect><rect class='bar' data-mode='16' fill='#8d99ae' x='171.2' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 785.66 см⁻¹ • 149.28 Гц</title></rect><rect class='bar' data-mode='17' fill='#8d99ae' x='192.1' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 911.96 см⁻¹ • 173.27 Гц</title></rect><rect class='bar' data-mode='18' fill='#8d99ae' x='201.0' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 965.27 см⁻¹ • 183.40 Гц</title></rect><rect class='bar' data-mode='19' fill='#8d99ae' x='206.8' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 1000.5 см⁻¹ • 190.09 Гц</title></rect><rect class='bar' data-mode='20' fill='#8d99ae' x='212.1' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 1032.57 см⁻¹ • 196.19 Гц</title></rect><rect class='bar' data-mode='21' fill='#8d99ae' x='212.9' y='68.9' width='10' height='67.1' rx='2'><title>скелет • 1037.03 см⁻¹ • 197.04 Гц</title></rect><rect class='bar' data-mode='22' fill='#43aa8b' x='234.3' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1166.44 см⁻¹ • 221.62 Гц</title></rect><rect class='bar' data-mode='23' fill='#43aa8b' x='239.5' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1197.84 см⁻¹ • 227.59 Гц</title></rect><rect class='bar' data-mode='24' fill='#43aa8b' x='241.6' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1210.26 см⁻¹ • 229.95 Гц</title></rect><rect class='bar' data-mode='25' fill='#43aa8b' x='243.9' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1224.33 см⁻¹ • 232.62 Гц</title></rect><rect class='bar' data-mode='26' fill='#43aa8b' x='251.9' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1272.65 см⁻¹ • 241.80 Гц</title></rect><rect class='bar' data-mode='27' fill='#43aa8b' x='259.1' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1316.24 см⁻¹ • 250.09 Гц</title></rect><rect class='bar' data-mode='28' fill='#43aa8b' x='262.6' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1337.01 см⁻¹ • 254.03 Гц</title></rect><rect class='bar' data-mode='29' fill='#43aa8b' x='263.7' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1344.14 см⁻¹ • 255.39 Гц</title></rect><rect class='bar' data-mode='30' fill='#43aa8b' x='266.0' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1357.52 см⁻¹ • 257.93 Гц</title></rect><rect class='bar' data-mode='31' fill='#43aa8b' x='269.1' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1376.63 см⁻¹ • 261.56 Гц</title></rect><rect class='bar' data-mode='32' fill='#43aa8b' x='270.9' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1387.38 см⁻¹ • 263.60 Гц</title></rect><rect class='bar' data-mode='33' fill='#43aa8b' x='273.4' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1402.22 см⁻¹ • 266.42 Гц</title></rect><rect class='bar' data-mode='34' fill='#43aa8b' x='273.7' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1404.47 см⁻¹ • 266.85 Гц</title></rect><rect class='bar' data-mode='35' fill='#43aa8b' x='274.2' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1407.32 см⁻¹ • 267.39 Гц</title></rect><rect class='bar' data-mode='36' fill='#43aa8b' x='275.4' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1414.66 см⁻¹ • 268.79 Гц</title></rect><rect class='bar' data-mode='37' fill='#43aa8b' x='276.2' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1419.04 см⁻¹ • 269.62 Гц</title></rect><rect class='bar' data-mode='38' fill='#43aa8b' x='277.6' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1427.56 см⁻¹ • 271.24 Гц</title></rect><rect class='bar' data-mode='39' fill='#43aa8b' x='284.1' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1466.85 см⁻¹ • 278.70 Гц</title></rect><rect class='bar' data-mode='40' fill='#43aa8b' x='295.1' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1533.15 см⁻¹ • 291.30 Гц</title></rect><rect class='bar' data-mode='41' fill='#43aa8b' x='303.4' y='68.9' width='10' height='67.1' rx='2'><title>кольцо • 1583.45 см⁻¹ • 300.86 Гц</title></rect><rect class='bar' data-mode='42' fill='#c0392b' x='323.2' y='68.9' width='10' height='67.1' rx='2'><title>карбонил • 1703.01 см⁻¹ • 323.57 Гц</title></rect><rect class='bar' data-mode='43' fill='#c0392b' x='328.9' y='68.9' width='10' height='67.1' rx='2'><title>карбонил • 1737.5 см⁻¹ • 330.12 Гц</title></rect><rect class='bar' data-mode='44' fill='#e67e22' x='529.8' y='68.9' width='10' height='67.1' rx='2'><title>метил • 2949.92 см⁻¹ • 560.48 Гц</title></rect><rect class='bar' data-mode='45' fill='#e67e22' x='530.9' y='68.9' width='10' height='67.1' rx='2'><title>метил • 2956.25 см⁻¹ • 561.69 Гц</title></rect><rect class='bar' data-mode='46' fill='#e67e22' x='531.3' y='68.9' width='10' height='67.1' rx='2'><title>метил • 2958.89 см⁻¹ • 562.19 Гц</title></rect><rect class='bar' data-mode='47' fill='#e67e22' x='543.0' y='68.9' width='10' height='67.1' rx='2'><title>метил • 3029.45 см⁻¹ • 575.60 Гц</title></rect><rect class='bar' data-mode='48' fill='#e67e22' x='544.3' y='68.9' width='10' height='67.1' rx='2'><title>метил • 3037.31 см⁻¹ • 577.09 Гц</title></rect><rect class='bar' data-mode='49' fill='#e67e22' x='546.3' y='68.9' width='10' height='67.1' rx='2'><title>метил • 3049.2 см⁻¹ • 579.35 Гц</title></rect><rect class='bar' data-mode='50' fill='#e67e22' x='549.2' y='68.9' width='10' height='67.1' rx='2'><title>метил • 3067.01 см⁻¹ • 582.73 Гц</title></rect><rect class='bar' data-mode='51' fill='#e67e22' x='552.2' y='68.9' width='10' height='67.1' rx='2'><title>метил • 3084.96 см⁻¹ • 586.14 Гц</title></rect><rect class='bar' data-mode='52' fill='#e67e22' x='560.6' y='68.9' width='10' height='67.1' rx='2'><title>метил • 3135.24 см⁻¹ • 595.70 Гц</title></rect><line x1='46' y1='136' x2='626' y2='136' class='axisline'/></svg>
+          <div class="sub">Высота столбика — интенсивность полосы, где NIST её даёт;
+          цвет — фрагмент. Клик по столбику — слушать с её вступления.</div>
+        </div>
+        <details><summary>Таблица полос</summary>
+          <table class="bands">
+            <tr><th>Мода</th><th>Волновое число</th><th>Частота в пьесе</th><th>Фрагмент</th></tr>
+            <tr><td>1</td><td class='freq'>121.33 см⁻¹</td><td class='freq'>23.05 Гц</td><td>скелет</td></tr>
+<tr><td>2</td><td class='freq'>124.48 см⁻¹</td><td class='freq'>23.65 Гц</td><td>скелет</td></tr>
+<tr><td>3</td><td class='freq'>153.4 см⁻¹</td><td class='freq'>29.15 Гц</td><td>скелет</td></tr>
+<tr><td>4</td><td class='freq'>198.61 см⁻¹</td><td class='freq'>37.74 Гц</td><td>скелет</td></tr>
+<tr><td>5</td><td class='freq'>287.69 см⁻¹</td><td class='freq'>54.66 Гц</td><td>скелет</td></tr>
+<tr><td>6</td><td class='freq'>342.99 см⁻¹</td><td class='freq'>65.17 Гц</td><td>скелет</td></tr>
+<tr><td>7</td><td class='freq'>383.14 см⁻¹</td><td class='freq'>72.80 Гц</td><td>скелет</td></tr>
+<tr><td>8</td><td class='freq'>408.71 см⁻¹</td><td class='freq'>77.65 Гц</td><td>скелет</td></tr>
+<tr><td>9</td><td class='freq'>430.37 см⁻¹</td><td class='freq'>81.77 Гц</td><td>скелет</td></tr>
+<tr><td>10</td><td class='freq'>466.36 см⁻¹</td><td class='freq'>88.61 Гц</td><td>скелет</td></tr>
+<tr><td>11</td><td class='freq'>541.95 см⁻¹</td><td class='freq'>102.97 Гц</td><td>скелет</td></tr>
+<tr><td>12</td><td class='freq'>599.47 см⁻¹</td><td class='freq'>113.90 Гц</td><td>скелет</td></tr>
+<tr><td>13</td><td class='freq'>626.83 см⁻¹</td><td class='freq'>119.10 Гц</td><td>скелет</td></tr>
+<tr><td>14</td><td class='freq'>718.36 см⁻¹</td><td class='freq'>136.49 Гц</td><td>скелет</td></tr>
+<tr><td>15</td><td class='freq'>729.7 см⁻¹</td><td class='freq'>138.64 Гц</td><td>скелет</td></tr>
+<tr><td>16</td><td class='freq'>785.66 см⁻¹</td><td class='freq'>149.28 Гц</td><td>скелет</td></tr>
+<tr><td>17</td><td class='freq'>911.96 см⁻¹</td><td class='freq'>173.27 Гц</td><td>скелет</td></tr>
+<tr><td>18</td><td class='freq'>965.27 см⁻¹</td><td class='freq'>183.40 Гц</td><td>скелет</td></tr>
+<tr><td>19</td><td class='freq'>1000.5 см⁻¹</td><td class='freq'>190.09 Гц</td><td>скелет</td></tr>
+<tr><td>20</td><td class='freq'>1032.57 см⁻¹</td><td class='freq'>196.19 Гц</td><td>скелет</td></tr>
+<tr><td>21</td><td class='freq'>1037.03 см⁻¹</td><td class='freq'>197.04 Гц</td><td>скелет</td></tr>
+<tr><td>22</td><td class='freq'>1166.44 см⁻¹</td><td class='freq'>221.62 Гц</td><td>кольцо</td></tr>
+<tr><td>23</td><td class='freq'>1197.84 см⁻¹</td><td class='freq'>227.59 Гц</td><td>кольцо</td></tr>
+<tr><td>24</td><td class='freq'>1210.26 см⁻¹</td><td class='freq'>229.95 Гц</td><td>кольцо</td></tr>
+<tr><td>25</td><td class='freq'>1224.33 см⁻¹</td><td class='freq'>232.62 Гц</td><td>кольцо</td></tr>
+<tr><td>26</td><td class='freq'>1272.65 см⁻¹</td><td class='freq'>241.80 Гц</td><td>кольцо</td></tr>
+<tr><td>27</td><td class='freq'>1316.24 см⁻¹</td><td class='freq'>250.09 Гц</td><td>кольцо</td></tr>
+<tr><td>28</td><td class='freq'>1337.01 см⁻¹</td><td class='freq'>254.03 Гц</td><td>кольцо</td></tr>
+<tr><td>29</td><td class='freq'>1344.14 см⁻¹</td><td class='freq'>255.39 Гц</td><td>кольцо</td></tr>
+<tr><td>30</td><td class='freq'>1357.52 см⁻¹</td><td class='freq'>257.93 Гц</td><td>кольцо</td></tr>
+<tr><td>31</td><td class='freq'>1376.63 см⁻¹</td><td class='freq'>261.56 Гц</td><td>кольцо</td></tr>
+<tr><td>32</td><td class='freq'>1387.38 см⁻¹</td><td class='freq'>263.60 Гц</td><td>кольцо</td></tr>
+<tr><td>33</td><td class='freq'>1402.22 см⁻¹</td><td class='freq'>266.42 Гц</td><td>кольцо</td></tr>
+<tr><td>34</td><td class='freq'>1404.47 см⁻¹</td><td class='freq'>266.85 Гц</td><td>кольцо</td></tr>
+<tr><td>35</td><td class='freq'>1407.32 см⁻¹</td><td class='freq'>267.39 Гц</td><td>кольцо</td></tr>
+<tr><td>36</td><td class='freq'>1414.66 см⁻¹</td><td class='freq'>268.79 Гц</td><td>кольцо</td></tr>
+<tr><td>37</td><td class='freq'>1419.04 см⁻¹</td><td class='freq'>269.62 Гц</td><td>кольцо</td></tr>
+<tr><td>38</td><td class='freq'>1427.56 см⁻¹</td><td class='freq'>271.24 Гц</td><td>кольцо</td></tr>
+<tr><td>39</td><td class='freq'>1466.85 см⁻¹</td><td class='freq'>278.70 Гц</td><td>кольцо</td></tr>
+<tr><td>40</td><td class='freq'>1533.15 см⁻¹</td><td class='freq'>291.30 Гц</td><td>кольцо</td></tr>
+<tr><td>41</td><td class='freq'>1583.45 см⁻¹</td><td class='freq'>300.86 Гц</td><td>кольцо</td></tr>
+<tr><td>42</td><td class='freq'>1703.01 см⁻¹</td><td class='freq'>323.57 Гц</td><td>карбонил</td></tr>
+<tr><td>43</td><td class='freq'>1737.5 см⁻¹</td><td class='freq'>330.12 Гц</td><td>карбонил</td></tr>
+<tr><td>44</td><td class='freq'>2949.92 см⁻¹</td><td class='freq'>560.48 Гц</td><td>метил</td></tr>
+<tr><td>45</td><td class='freq'>2956.25 см⁻¹</td><td class='freq'>561.69 Гц</td><td>метил</td></tr>
+<tr><td>46</td><td class='freq'>2958.89 см⁻¹</td><td class='freq'>562.19 Гц</td><td>метил</td></tr>
+<tr><td>47</td><td class='freq'>3029.45 см⁻¹</td><td class='freq'>575.60 Гц</td><td>метил</td></tr>
+<tr><td>48</td><td class='freq'>3037.31 см⁻¹</td><td class='freq'>577.09 Гц</td><td>метил</td></tr>
+<tr><td>49</td><td class='freq'>3049.2 см⁻¹</td><td class='freq'>579.35 Гц</td><td>метил</td></tr>
+<tr><td>50</td><td class='freq'>3067.01 см⁻¹</td><td class='freq'>582.73 Гц</td><td>метил</td></tr>
+<tr><td>51</td><td class='freq'>3084.96 см⁻¹</td><td class='freq'>586.14 Гц</td><td>метил</td></tr>
+<tr><td>52</td><td class='freq'>3135.24 см⁻¹</td><td class='freq'>595.70 Гц</td><td>метил</td></tr>
+          </table>
+        </details>
+        
+      </div>
+    </div>
+
+    <div class="note"><b>Драматургия.</b> <span id="note-drama">Два карбонила (1703 и 1738 см⁻¹ — самые громкие полосы расчёта), три метильные группы и пуриновое ядро. Обход начинается от карбонила — самой сильной полосы, дальше граф ведёт по кольцу и метилам.</span></div>
+    <div class="note"><b>Как движется пьеса.</b> <span id="note-movement">Обход графа: карбонил → кольцо → метилы → скелет, туда и обратно; в «Маятнике» — качели между 54 и 3135 см⁻¹.</span></div>
+    <div class="note"><b>Решения композитора.</b> <span id="note-decisions">Абсолютные интенсивности расчёта задают оркестровку по громкости; кольцевой фрагмент звучит рефреном между блоками (вариант «Кольцо-рефрен»); метилы — оранжевые кластеры узкого диапазона.</span></div>
+    <div class="intro-slot">Место для рассказа автора — слушатель сам решит, включать ли его.</div>
+  </section>
+  <footer>
+    Источник данных: Данные: расчёт ORCA BP86 DEF2-SVP (скейлинг ×0.991) (ir-symphony/data/molecules/caffeine/calc/spectrum_calc.out)<br>
+    Собрано 14.12.2026 00:26
+  </footer>
+</main>
+<script>
+"use strict";
+function init() {
+  var card = document.getElementById("card");
+  if (!card) return;
+  var audio = document.getElementById("player");
+  var playbtn = document.getElementById("playbtn");
+  var fill = document.getElementById("fill");
+  var time = document.getElementById("time");
+  var trackname = document.getElementById("trackname");
+  var tracks = JSON.parse(card.dataset.tracks);
+  var current = 0;
+
+  function fmt(t) {
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function setTrack(idx, autoplay) {
+    if (!tracks[idx]) return;
+    current = idx;
+    audio.src = tracks[idx].src;
+    trackname.textContent = tracks[idx].label;
+    card.dataset.sounding = JSON.stringify(tracks[idx].sounding || []);
+    var noteMap = {drama: "note-drama", movement: "note-movement", decisions: "note-decisions"};
+    Object.keys(noteMap).forEach(function (key) {
+      var el = document.getElementById(noteMap[key]);
+      if (el && tracks[idx][key]) el.textContent = tracks[idx][key];
+    });
+    document.querySelectorAll(".chip.track").forEach(function (c, i) {
+      c.classList.toggle("active", i === idx);
+    });
+    if (autoplay) audio.play();
+  }
+  playbtn.addEventListener("click", function () {
+    if (audio.paused) audio.play(); else audio.pause();
+  });
+  audio.addEventListener("play", function () { playbtn.textContent = "II"; });
+  audio.addEventListener("pause", function () { playbtn.textContent = "\u25B6"; });
+  audio.addEventListener("ended", function () {
+    if (current + 1 < tracks.length) setTrack(current + 1, true);
+    else playbtn.textContent = "\u25B6";
+  });
+  document.getElementById("seekbar").addEventListener("click", function (e) {
+    if (!audio.duration) return;
+    var rect = e.currentTarget.getBoundingClientRect();
+    audio.currentTime = (e.clientX - rect.left) / rect.width * audio.duration;
+  });
+  document.querySelectorAll(".chip.track").forEach(function (c) {
+    c.addEventListener("click", function () { setTrack(Number(c.dataset.index), false); });
+  });
+  audio.addEventListener("timeupdate", function () {
+    fill.style.width = audio.duration ? (audio.currentTime / audio.duration * 100) + "%" : "0%";
+    time.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration || 0);
+    var sounding = tracks[current].sounding || [];
+    var tags = {}, modes = {};
+    for (var i = 0; i < sounding.length; i++) {
+      var ev = sounding[i];
+      if (audio.currentTime >= ev.s && audio.currentTime < ev.e) {
+        tags[ev.tag] = 1; modes[ev.mode] = 1;
+      }
+    }
+    document.querySelectorAll(".frag").forEach(function (g) {
+      g.classList.toggle("singing", !!tags[g.dataset.tag]);
+    });
+    document.querySelectorAll(".bandchart .bar").forEach(function (b) {
+      b.classList.toggle("singing", !!modes[Number(b.dataset.mode)]);
+    });
+    document.querySelectorAll(".chip.legend").forEach(function (c) {
+      c.classList.toggle("active", !!tags[c.dataset.tag]);
+    });
+  });
+  function seekToTag(tag) {
+    var sounding = tracks[current].sounding || [];
+    var first = null;
+    for (var i = 0; i < sounding.length; i++) {
+      if (sounding[i].tag === tag) { first = sounding[i].s; break; }
+    }
+    if (first !== null) { audio.currentTime = Math.max(0, first - 0.3); audio.play(); }
+  }
+  document.querySelectorAll(".chip.legend").forEach(function (c) {
+    c.addEventListener("click", function () { seekToTag(c.dataset.tag); });
+  });
+  document.querySelectorAll(".frag").forEach(function (g) {
+    g.addEventListener("click", function () { seekToTag(g.dataset.tag); });
+  });
+  document.querySelectorAll(".bandchart .bar").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var mode = Number(b.dataset.mode);
+      var sounding = tracks[current].sounding || [];
+      var first = null;
+      for (var i = 0; i < sounding.length; i++) {
+        if (sounding[i].mode === mode) { first = sounding[i].s; break; }
+      }
+      if (first !== null) {
+        audio.currentTime = Math.max(0, first - 0.3);
+        audio.play();
+      }
+    });
+  });
+  setTrack(0, false);
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>

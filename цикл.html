@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пока звучит ответ — непрерывный цикл</title>
+<style>
+body { margin: 0; background: #000; color: #ddd; min-height: 100vh; display: flex;
+  align-items: center; justify-content: center; flex-direction: column;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif; gap: 22px; }
+.topbar { display: flex; justify-content: space-between; gap: 12px;
+  align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.navbtns { display: flex; gap: 10px; flex-wrap: wrap; }
+.topbar h1 { font-size: 22px; margin: 0; }
+h1 { font-size: 24px; font-weight: 400; margin: 0; }
+button { width: 96px; height: 96px; border-radius: 50%; border: 2px solid #555;
+  background: #191919; color: #eee; font-size: 34px; cursor: pointer; }
+button.playing { border-color: #d99a4e; color: #d99a4e; }
+.sub { color: #888; font-size: 14px; text-align: center; }
+audio { width: min(520px, 86vw); }
+</style>
+</head>
+<body>
+  <div class="topbar" style="width:min(1100px, 94vw)">
+    <h1 style="font-size:22px">От спектра к звуку</h1>
+    <div class="navbtns">
+      <button onclick="location.href='index.html'">Галерея</button>
+      <button onclick="location.href='how.html'">Как это устроено</button>
+      <button onclick="location.href='glossary.html'">Словарь</button>
+    </div>
+  </div>
+  <h1>Пока звучит ответ</h1>
+  <div class="sub">непрерывный цикл: сухие темы и пьесы пяти молекул подряд<br>
+  экран можно погасить — звучание продолжится</div>
+  <button id="p" aria-label="Играть">&#9654;</button>
+  <audio id="a" src="audio/cycle.mp3" preload="auto"></audio>
+  <div class="sub" id="t">0:00</div>
+<script>
+var a = document.getElementById("a"), p = document.getElementById("p");
+p.onclick = function () {
+  if (a.paused) { a.play(); p.classList.add("playing"); p.innerHTML = "&#10074;&#10074;"; }
+  else { a.pause(); p.classList.remove("playing"); p.innerHTML = "&#9654;"; }
+};
+a.addEventListener("ended", function () { p.classList.remove("playing"); p.innerHTML = "&#9654;"; });
+setInterval(function () {
+  var m = Math.floor(a.currentTime / 60), s = Math.floor(a.currentTime % 60);
+  document.getElementById("t").textContent = m + ":" + (s < 10 ? "0" : "") + s +
+    " из " + Math.floor((a.duration || 0) / 60) + " мин";
+}, 500);
+</script>
+</body>
+</html>

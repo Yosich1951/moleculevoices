@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Ацетон • От спектра к звуку</title>
+<style>
+:root {
+  --bg: #0e1014; --card: rgba(255, 255, 255, .045); --card2: rgba(255, 255, 255, .07);
+  --line: rgba(255, 255, 255, .09); --text: #eceae6; --muted: #9aa0a8;
+  --accent: #d99a4e; --accent2: #d96f4e;
+  --grad: linear-gradient(135deg, #ecb264, #d96f4e);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--text);
+  font: 16px/1.55 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(217, 154, 78, .16), transparent 60%),
+    radial-gradient(800px 520px at 96% 4%, rgba(110, 150, 200, .13), transparent 60%),
+    #0e1014;
+  background-attachment: fixed;
+}
+main { max-width: 1100px; margin: 0 auto; padding: 26px 20px 60px; }
+h1 {
+  font-size: clamp(30px, 4vw, 42px); margin: 6px 0 6px; letter-spacing: .2px;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text;
+  color: transparent; display: inline-block;
+}
+h2 { font-size: 20px; margin: 30px 0 12px; }
+h3 { font-size: 15px; margin: 0 0 8px; color: var(--muted); text-transform: uppercase;
+  letter-spacing: .8px; }
+.sub { color: var(--muted); font-size: 14.5px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button {
+  font: inherit; padding: 10px 17px; border-radius: 11px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card2); color: var(--text);
+  transition: border-color .2s ease, transform .15s ease, box-shadow .2s ease;
+}
+button:hover { border-color: rgba(217, 154, 78, .6); }
+button.big { font-size: 16px; padding: 12px 20px; min-height: 48px; }
+button.primary {
+  background: var(--grad); border: none; color: #17130c; font-weight: 600;
+  box-shadow: 0 6px 18px rgba(217, 130, 78, .3);
+}
+button.primary:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(217, 130, 78, .4); }
+.note {
+  background: var(--card); border-left: 3px solid var(--accent); border-radius: 10px;
+  padding: 11px 15px; margin: 10px 0; font-size: 14.5px;
+  border-top: 1px solid var(--line); border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.note b { color: var(--accent); }
+details { border: 1px solid var(--line); border-radius: 11px; padding: 10px 16px;
+  margin: 10px 0; background: var(--card); }
+details summary { cursor: pointer; font-weight: 600; }
+table.bands { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+table.bands th, table.bands td { text-align: left; padding: 6px 10px;
+  border-bottom: 1px solid var(--line); }
+table.bands th { color: var(--muted); font-weight: 600; }
+td.freq { font-variant-numeric: tabular-nums; }
+.intro-slot { border: 1px dashed rgba(255, 255, 255, .18); border-radius: 11px;
+  padding: 11px 15px; margin: 10px 0; font-size: 14px; color: var(--muted); }
+footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
+  font-size: 13px; color: var(--muted); }
+
+/* --- new-year badge --- */
+.nybadge {
+  display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px;
+  border-radius: 999px; margin: 4px 0 6px; font-size: 14.5px; color: #f2ddbb;
+  background: rgba(217, 154, 78, .1); border: 1px solid rgba(217, 154, 78, .45);
+}
+.nybadge .sparkle { animation: sparkle 1.6s ease-in-out infinite; }
+@keyframes sparkle { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+
+/* --- snowfall --- */
+
+/* --- gallery --- */
+.hero {
+  position: relative; overflow: hidden; padding: 26px 26px 24px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  margin: 14px 0 8px; backdrop-filter: blur(6px);
+}
+.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px; }
+.gcard {
+  display: block; background: var(--card); border: 1px solid var(--line);
+  border-radius: 16px; padding: 16px 18px; color: var(--text);
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+}
+.gcard:hover { border-color: rgba(217, 154, 78, .65); transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .4); }
+.gcard .head { display: flex; gap: 10px; align-items: baseline; }
+.gcard .num { color: var(--accent); font-weight: 700; }
+.gcard .title { font-size: 18px; font-weight: 700; }
+.gcard .thumb { margin: 10px 0 6px; background: #fbfaf7; border-radius: 12px;
+  padding: 6px; }
+.gcard .thumb svg .bond { stroke: #5f6b76; }
+.gcard .thumb svg .atomlabel { fill: #fff; }
+.gcard .go { color: var(--accent); font-size: 14px; }
+.gcard .molchip { display: inline-block; width: 11px; height: 11px;
+  border-radius: 3px; margin-right: 6px; }
+
+/* --- molecule card page --- */
+.topbar { display: flex; justify-content: space-between; gap: 12px;
+  align-items: center; flex-wrap: wrap; margin-bottom: 0; }
+.navbtns { display: flex; gap: 10px; flex-wrap: wrap; }
+.ny-layers { position: relative; height: 240px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  overflow: hidden; backdrop-filter: blur(6px); }
+.ny-layers .layer { position: absolute; }
+.snow-layer { inset: 0; z-index: 1; }
+.flake { position: absolute; top: -14px; color: rgba(255, 255, 255, .5);
+  animation: fall linear infinite; pointer-events: none; user-select: none; }
+@keyframes fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  82% { opacity: .55; }
+  100% { transform: translateY(228px) rotate(40deg); opacity: 0; }
+}
+.hat { z-index: 2; right: 26px; top: -6px; width: 200px; height: auto;
+  animation: nyswing 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes nyswing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+.greet { z-index: 3; left: 26px; top: 96px; font-size: 22px; color: #f2ddbb;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+@keyframes nyswing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.chip {
+  font-size: 13px; border: 1px solid var(--line); background: var(--card2);
+  color: var(--text); border-radius: 999px; padding: 6px 14px; cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.chip.active {
+  background: var(--grad); border-color: transparent; color: #17130c; font-weight: 600;
+}
+.chip.meta { cursor: default; color: var(--muted); }
+.molchip { display: inline-block; width: 11px; height: 11px; border-radius: 3px;
+  margin-right: 6px; }
+.transport { display: flex; gap: 14px; align-items: center; margin: 12px 0 6px; }
+.playbtn {
+  width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--grad); color: #17130c; font-size: 22px; flex: 0 0 60px;
+  box-shadow: 0 8px 22px rgba(217, 130, 78, .35);
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+.playbtn:hover { transform: scale(1.05); }
+.playbtn:active { transform: scale(.97); }
+.trackbar { flex: 1; height: 10px; background: var(--card2); border-radius: 5px;
+  cursor: pointer; position: relative; }
+.trackbar .fill {
+  position: absolute; inset: 0 auto 0 0; width: 0%; background: var(--grad);
+  border-radius: 5px;
+}
+.time { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted);
+  min-width: 96px; text-align: right; }
+.trackname { font-size: 14px; color: #7aa6c2; margin-bottom: 2px; }
+.grid { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(320px, 1fr);
+  gap: 18px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 16px; backdrop-filter: blur(6px);
+}
+.panel h3 { color: var(--muted); font-size: 12.5px; text-transform: uppercase;
+  letter-spacing: .8px; }
+.whitebox { background: #fcfbf8; border-radius: 14px; padding: 12px 14px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .04); }
+.structureBox { flex: 0 0 300px; }
+.structure .bond { stroke: #5f6b76; stroke-width: 2; stroke-linecap: round;
+  transition: stroke .25s ease; }
+.structure .atom { stroke: #4a4a4a; stroke-width: 1; transition: fill .25s ease; }
+.structure .atomlabel { text-anchor: middle; fill: #ffffff; font-size: 11px;
+  font-weight: 700; pointer-events: none; }
+.structure .frag { transition: transform .35s ease; transform-box: fill-box;
+  transform-origin: center; cursor: pointer; }
+.structure .frag.singing { animation: breathe 1.15s ease-in-out infinite; }
+.structure .frag.singing .atom { fill: var(--fragcolor); stroke: #222; }
+.structure .frag.singing .atomlabel { fill: #fff; }
+.structure .frag.singing .bond { stroke: var(--fragcolor); stroke-width: 3.5; }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.legendchips { display: flex; gap: 7px; flex-wrap: wrap; margin: 8px 0; }
+.chip.legend { background: #fff; color: #333; border: 1.5px solid var(--chipcolor);
+  transition: background .2s ease, color .2s ease; }
+.chip.legend.active { background: var(--chipcolor); color: #fff; }
+.bandchart .bar { cursor: pointer; opacity: .82; transition: opacity .2s ease,
+  stroke .2s ease; }
+.bandchart .bar.singing { opacity: 1; stroke: #17130c; stroke-width: 2; }
+.bandchart .axisline { stroke: #b9b9b3; }
+.bandchart .ticktext { fill: #5a5a5a; font-size: 13px; }
+.bandchart .ticktext.unit { font-size: 14px; font-weight: 600; fill: #333; }
+audio.full { width: 100%; height: 40px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="topbar">
+    <h1>От спектра к звуку</h1>
+    <div class="navbtns">
+      <button class="big" onclick="location.href='index.html'">Галерея</button>
+      <button class="big" onclick="location.href='how.html'">Как это устроено</button>
+      <button class="big" onclick="location.href='glossary.html'">Словарь</button>
+    </div>
+  </div>
+
+  <section class="card" id="card" data-tracks="[{&quot;label&quot;: &quot;Сухая тема&quot;, &quot;src&quot;: &quot;audio/acetone_theme.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 1.0, &quot;e&quot;: 2.6, &quot;tag&quot;: &quot;CC&quot;, &quot;mode&quot;: 17}, {&quot;s&quot;: 2.6, &quot;e&quot;: 4.2, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 4.2, &quot;e&quot;: 5.8, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 5.8, &quot;e&quot;: 7.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 3}], &quot;length_s&quot;: 9.4, &quot;drama&quot;: &quot;Все полосы молекулы по возрастанию частот — «визитная карточка» спектра, без фразировки. Слушать рядом с пьесой: разница и есть работа композитора.&quot;, &quot;movement&quot;: &quot;Линейно по возрастанию частот — единственная линейная дорожка карточки, намеренно.&quot;, &quot;decisions&quot;: &quot;Равная сила атак, шаг 1,6 с, голос I, длительность 1,6 с.&quot;}, {&quot;label&quot;: &quot;Пьеса&quot;, &quot;src&quot;: &quot;audio/acetone_piece.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 0.4, &quot;e&quot;: 0.9, &quot;tag&quot;: &quot;CC&quot;, &quot;mode&quot;: 17}, {&quot;s&quot;: 1.05, &quot;e&quot;: 1.9, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 2.1, &quot;e&quot;: 3.75, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 4.4, &quot;e&quot;: 5.6, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 5.65, &quot;e&quot;: 6.85, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 9.4, &quot;e&quot;: 9.9, &quot;tag&quot;: &quot;CC&quot;, &quot;mode&quot;: 17}, {&quot;s&quot;: 10.05, &quot;e&quot;: 10.9, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 11.1, &quot;e&quot;: 12.75, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 13.9, &quot;e&quot;: 15.1, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 15.1, &quot;e&quot;: 16.3, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 18.4, &quot;e&quot;: 18.9, &quot;tag&quot;: &quot;CC&quot;, &quot;mode&quot;: 17}, {&quot;s&quot;: 19.05, &quot;e&quot;: 19.9, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 21.65, &quot;e&quot;: 22.85, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 27.4, &quot;e&quot;: 27.9, &quot;tag&quot;: &quot;CC&quot;, &quot;mode&quot;: 17}, {&quot;s&quot;: 28.15, &quot;e&quot;: 29.0, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 29.45, &quot;e&quot;: 31.1, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 29.45, &quot;e&quot;: 31.1, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 32.8, &quot;e&quot;: 34.0, &quot;tag&quot;: &quot;CC&quot;, &quot;mode&quot;: 17}], &quot;length_s&quot;: 36.0, &quot;drama&quot;: &quot;Две метильные группы — два собеседника. Первый начинает восходящую фразу, второй осторожно повторяет её конец. При очередном возвращении первый умолкает до вершины — партнёр впервые завершает его мысль. После общего звука сопровождение исчезает.&quot;, &quot;movement&quot;: &quot;Драматургия диалога: вопрос — ответ — умолчание — общее звуко — круг к начальной ноте.&quot;, &quot;decisions&quot;: &quot;Голос II начинает тише и растёт к общему звуку; просвет 20,2–21,65 с свободен; финальная сольная нота −12 дБ, последняя секунда без атак.&quot;}, {&quot;label&quot;: &quot;Обход структуры&quot;, &quot;src&quot;: &quot;audio/acetone_variant_02_R1_structure.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 1.0, &quot;e&quot;: 1.5, &quot;tag&quot;: &quot;CC&quot;, &quot;mode&quot;: 17}, {&quot;s&quot;: 1.9, &quot;e&quot;: 4.7, &quot;tag&quot;: &quot;CC&quot;, &quot;mode&quot;: 17}, {&quot;s&quot;: 5.7, &quot;e&quot;: 6.2, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 6.2, &quot;e&quot;: 6.7, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 7.1, &quot;e&quot;: 9.9, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 7.1, &quot;e&quot;: 9.9, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 10.9, &quot;e&quot;: 11.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 11.8, &quot;e&quot;: 14.6, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 15.6, &quot;e&quot;: 16.1, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 16.5, &quot;e&quot;: 19.3, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 20.3, &quot;e&quot;: 20.8, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 20.8, &quot;e&quot;: 21.3, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 21.7, &quot;e&quot;: 24.5, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 21.7, &quot;e&quot;: 24.5, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 25.5, &quot;e&quot;: 26.0, &quot;tag&quot;: &quot;CC&quot;, &quot;mode&quot;: 17}, {&quot;s&quot;: 26.4, &quot;e&quot;: 29.2, &quot;tag&quot;: &quot;CC&quot;, &quot;mode&quot;: 17}, {&quot;s&quot;: 31.0, &quot;e&quot;: 34.2, &quot;tag&quot;: &quot;CC&quot;, &quot;mode&quot;: 17}], &quot;length_s&quot;: 35.199999999999996, &quot;drama&quot;: &quot;Тот же материал полос (Ацетон), прочитанный иначе — по правилу рубрикатора «Обход структуры».&quot;, &quot;movement&quot;: &quot;Порядок разделов = обход графа молекулы: старт от самой сильной полосы (рейтинг NIST), переход между фрагментами звучит самой полосой связи, обратный проход обогащает стартовый узел, кода возвращает к стартовой ноте.&quot;, &quot;decisions&quot;: &quot;Арпеджио фрагмента → вертикаль; мост — два удара арфы и тихие струнные; шаг арпеджио 0,5 с.&quot;}, {&quot;label&quot;: &quot;Минимализм&quot;, &quot;src&quot;: &quot;audio/acetone_variant_03_R5_minimalism.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 2.0, &quot;e&quot;: 5.6, &quot;tag&quot;: &quot;CC&quot;, &quot;mode&quot;: 17}, {&quot;s&quot;: 7.2, &quot;e&quot;: 10.8, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 12.4, &quot;e&quot;: 16.0, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 17.6, &quot;e&quot;: 21.2, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 23.8, &quot;e&quot;: 27.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 23.8, &quot;e&quot;: 27.4, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 29.2, &quot;e&quot;: 32.8, &quot;tag&quot;: &quot;CC&quot;, &quot;mode&quot;: 17}, {&quot;s&quot;: 35.2, &quot;e&quot;: 39.7, &quot;tag&quot;: &quot;CC&quot;, &quot;mode&quot;: 17}], &quot;length_s&quot;: 40.7, &quot;drama&quot;: &quot;Тот же материал полос (Ацетон), прочитанный иначе — по правилу рубрикатора «Минимализм».&quot;, &quot;movement&quot;: &quot;Каждая полоса звучит длинно и редко, голоса чередуются; одна вертикаль из дальних полос на двух третях формы; закрывает самая низкая.&quot;, &quot;decisions&quot;: &quot;Длительности 3,6 с, шаг 5,2 с; вертикаль — полосы-«дальние родственники» (крайние и средняя).&quot;}, {&quot;label&quot;: &quot;Звук связи&quot;, &quot;src&quot;: &quot;audio/acetone_variant_04_R6_bond.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 1.0, &quot;e&quot;: 2.6, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 1.9, &quot;e&quot;: 3.5, &quot;tag&quot;: &quot;CH3&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 2.8, &quot;e&quot;: 4.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 4.7, &quot;e&quot;: 8.1, &quot;tag&quot;: &quot;CC&quot;, &quot;mode&quot;: 17}], &quot;length_s&quot;: 9.7, &quot;drama&quot;: &quot;Тот же материал полос (Ацетон), прочитанный иначе — по правилу рубрикатора «Звук связи».&quot;, &quot;movement&quot;: &quot;Блоки фрагментов разделяются повторяющимся мотивом полос связи — «мост» слышен на каждом переходе; финал — связи тянутся вместе.&quot;, &quot;decisions&quot;: &quot;Мост — два коротких удара арфы (−3/−5 дБ); финальные связи — струнные, 3,4 с.&quot;}]">
+    <div class="head">
+      <span class="num">I</span>
+      <span class="title">«Договори за меня»</span>
+      <span class="sub">C<sub>3</sub>H<sub>6</sub>O</span>
+    </div>
+    <div class="chips">
+      <span class="chip meta"><span class="molchip" style="background:#d98e4a"></span>Ацетон</span>
+      <span class="chip meta">4 полосы</span>
+      <span class="chip meta">голос I — арфа, голос II — флейта, голос III — струнные</span>
+    </div>
+    <div class="chips" id="trackchips">
+      <button class='chip track' data-index='0'>Сухая тема</button><button class='chip track' data-index='1'>Пьеса</button><button class='chip track' data-index='2'>Обход структуры</button><button class='chip track' data-index='3'>Минимализм</button><button class='chip track' data-index='4'>Звук связи</button>
+    </div>
+    <div class="transport">
+      <button class="playbtn" id="playbtn" aria-label="Играть">&#9654;</button>
+      <div class="trackbar" id="seekbar"><div class="fill" id="fill"></div></div>
+      <span class="time" id="time">0:00 / 0:00</span>
+    </div>
+    <div class="trackname" id="trackname">Сухая тема</div>
+    <audio id="player" class="full" preload="auto" src="audio/acetone_theme.mp3"></audio>
+
+    <div class="grid">
+      <div class="panel">
+        <h3>Структурная формула — поющие фрагменты «дышат» и окрашиваются</h3>
+        <div class="whitebox structureBox">
+          <svg class='structure' viewBox='0 0 288 196' width='280'>
+<g class='frag' data-tag='CH3' style='--fragcolor:#e67e22'><title>метил: метильная группа –CH₃</title>
+<line x1='60' y1='130' x2='26' y2='102' class='bond'/>
+<line x1='60' y1='130' x2='26' y2='158' class='bond'/>
+<line x1='60' y1='130' x2='74' y2='82' class='bond'/>
+<line x1='220' y1='130' x2='186' y2='166' class='bond'/>
+<line x1='220' y1='130' x2='254' y2='102' class='bond'/>
+<line x1='220' y1='130' x2='254' y2='158' class='bond'/>
+<circle cx='60' cy='130' r='10' fill='#2b2b2b' class='atom'/>
+<text x='60' y='134' class='atomlabel'>C</text>
+<circle cx='220' cy='130' r='10' fill='#2b2b2b' class='atom'/>
+<text x='220' y='134' class='atomlabel'>C</text>
+<circle cx='26' cy='102' r='10' fill='#8a8a8a' class='atom'/>
+<text x='26' y='106' class='atomlabel'>H</text>
+<circle cx='26' cy='158' r='10' fill='#8a8a8a' class='atom'/>
+<text x='26' y='162' class='atomlabel'>H</text>
+<circle cx='74' cy='82' r='10' fill='#8a8a8a' class='atom'/>
+<text x='74' y='86' class='atomlabel'>H</text>
+<circle cx='186' cy='166' r='10' fill='#8a8a8a' class='atom'/>
+<text x='186' y='170' class='atomlabel'>H</text>
+<circle cx='254' cy='102' r='10' fill='#8a8a8a' class='atom'/>
+<text x='254' y='106' class='atomlabel'>H</text>
+<circle cx='254' cy='158' r='10' fill='#8a8a8a' class='atom'/>
+<text x='254' y='162' class='atomlabel'>H</text>
+</g>
+<g class='frag' data-tag='CO' style='--fragcolor:#c0392b'><title>карбонил: карбонил –C=O (самая сильная полоса у кислот и кетонов)</title>
+<line x1='140' y1='130' x2='186' y2='94' class='bond'/>
+<line x1='140' y1='134' x2='186' y2='98' class='bond'/>
+<circle cx='140' cy='130' r='10' fill='#2b2b2b' class='atom'/>
+<text x='140' y='134' class='atomlabel'>C</text>
+<circle cx='186' cy='94' r='10' fill='#c0392b' class='atom'/>
+<text x='186' y='98' class='atomlabel'>O</text>
+</g>
+<g class='frag' data-tag='CC' style='--fragcolor:#8e44ad'><title>связь C–C: связь –C–C– углеродного скелета</title>
+<line x1='60' y1='130' x2='140' y2='130' class='bond'/>
+<line x1='140' y1='130' x2='220' y2='130' class='bond'/>
+<circle cx='60' cy='130' r='10' fill='#2b2b2b' class='atom'/>
+<text x='60' y='134' class='atomlabel'>C</text>
+<circle cx='140' cy='130' r='10' fill='#2b2b2b' class='atom'/>
+<text x='140' y='134' class='atomlabel'>C</text>
+<circle cx='220' cy='130' r='10' fill='#2b2b2b' class='atom'/>
+<text x='220' y='134' class='atomlabel'>C</text>
+</g>
+</svg>
+          <div class="legendchips" id="legendchips"><button class='chip legend' data-tag='CH3' style='--chipcolor:#e67e22' title='метильная группа –CH₃'>метил</button><button class='chip legend' data-tag='CO' style='--chipcolor:#c0392b' title='карбонил –C=O (самая сильная полоса у кислот и кетонов)'>карбонил</button><button class='chip legend' data-tag='CC' style='--chipcolor:#8e44ad' title='связь –C–C– углеродного скелета'>связь C–C</button></div>
+          <div class="sub">Клик по фрагменту или чипу — слушать с его вступления.
+          Во время звучания фрагмент меняет форму и окрашивается в свой цвет.</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Полосы на оси волновых чисел, см⁻¹</h3>
+        <div class="whitebox chartBox">
+          <svg class='bandchart' viewBox='0 0 640 170' width='100%'><line x1='46.0' y1='14' x2='46.0' y2='136' class='axisline'/><text x='46.0' y='160' class='ticktext' text-anchor='middle'>0</text><line x1='191.0' y1='14' x2='191.0' y2='136' class='axisline'/><text x='191.0' y='160' class='ticktext' text-anchor='middle'>500</text><line x1='336.0' y1='14' x2='336.0' y2='136' class='axisline'/><text x='336.0' y='160' class='ticktext' text-anchor='middle'>1000</text><line x1='481.0' y1='14' x2='481.0' y2='136' class='axisline'/><text x='481.0' y='160' class='ticktext' text-anchor='middle'>1500</text><line x1='626.0' y1='14' x2='626.0' y2='136' class='axisline'/><text x='626.0' y='160' class='ticktext' text-anchor='middle'>2000</text><rect class='bar' data-mode='17' fill='#8e44ad' x='393.5' y='68.9' width='10' height='67.1' rx='2'><title>связь C–C • 1215.5 см⁻¹ • 230.94 Гц</title></rect><rect class='bar' data-mode='5' fill='#e67e22' x='436.4' y='68.9' width='10' height='67.1' rx='2'><title>метил • 1363.5 см⁻¹ • 259.06 Гц</title></rect><rect class='bar' data-mode='4' fill='#e67e22' x='457.2' y='68.9' width='10' height='67.1' rx='2'><title>метил • 1435 см⁻¹ • 272.65 Гц</title></rect><rect class='bar' data-mode='3' fill='#c0392b' x='543.0' y='68.9' width='10' height='67.1' rx='2'><title>карбонил • 1731 см⁻¹ • 328.89 Гц</title></rect><line x1='46' y1='136' x2='626' y2='136' class='axisline'/></svg>
+          <div class="sub">Высота столбика — интенсивность полосы, где NIST её даёт;
+          цвет — фрагмент. Клик по столбику — слушать с её вступления.</div>
+        </div>
+        <details><summary>Таблица полос</summary>
+          <table class="bands">
+            <tr><th>Мода</th><th>Волновое число</th><th>Частота в пьесе</th><th>Фрагмент</th></tr>
+            <tr><td>17</td><td class='freq'>1215.5 см⁻¹</td><td class='freq'>230.94 Гц</td><td>связь C–C</td></tr>
+<tr><td>5</td><td class='freq'>1363.5 см⁻¹</td><td class='freq'>259.06 Гц</td><td>метил</td></tr>
+<tr><td>4</td><td class='freq'>1435 см⁻¹</td><td class='freq'>272.65 Гц</td><td>метил</td></tr>
+<tr><td>3</td><td class='freq'>1731 см⁻¹</td><td class='freq'>328.89 Гц</td><td>карбонил</td></tr>
+          </table>
+        </details>
+        
+      </div>
+    </div>
+
+    <div class="note"><b>Драматургия.</b> <span id="note-drama">Две метильные группы — два собеседника. Первый начинает восходящую фразу, второй осторожно повторяет её конец. При очередном возвращении первый умолкает до вершины — партнёр впервые завершает его мысль. После общего звука сопровождение исчезает.</span></div>
+    <div class="note"><b>Как движется пьеса.</b> <span id="note-movement">Драматургия диалога: вопрос — ответ — умолчание — общее звуко — круг к начальной ноте.</span></div>
+    <div class="note"><b>Решения композитора.</b> <span id="note-decisions">Голос II начинает тише и растёт к общему звуку; просвет 20,2–21,65 с свободен; финальная сольная нота −12 дБ, последняя секунда без атак.</span></div>
+    <div class="intro-slot">Место для рассказа автора — слушатель сам решит, включать ли его.</div>
+  </section>
+  <footer>
+    Источник данных: Данные: наблюдаемые газофазные таблицы NIST — <a href='https://webbook.nist.gov/cgi/cbook.cgi?ID=C67641&Mask=800'>https://webbook.nist.gov/cgi/cbook.cgi?ID=C67641&Mask=800</a><br>
+    Собрано 14.12.2026 00:26
+  </footer>
+</main>
+<script>
+"use strict";
+function init() {
+  var card = document.getElementById("card");
+  if (!card) return;
+  var audio = document.getElementById("player");
+  var playbtn = document.getElementById("playbtn");
+  var fill = document.getElementById("fill");
+  var time = document.getElementById("time");
+  var trackname = document.getElementById("trackname");
+  var tracks = JSON.parse(card.dataset.tracks);
+  var current = 0;
+
+  function fmt(t) {
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function setTrack(idx, autoplay) {
+    if (!tracks[idx]) return;
+    current = idx;
+    audio.src = tracks[idx].src;
+    trackname.textContent = tracks[idx].label;
+    card.dataset.sounding = JSON.stringify(tracks[idx].sounding || []);
+    var noteMap = {drama: "note-drama", movement: "note-movement", decisions: "note-decisions"};
+    Object.keys(noteMap).forEach(function (key) {
+      var el = document.getElementById(noteMap[key]);
+      if (el && tracks[idx][key]) el.textContent = tracks[idx][key];
+    });
+    document.querySelectorAll(".chip.track").forEach(function (c, i) {
+      c.classList.toggle("active", i === idx);
+    });
+    if (autoplay) audio.play();
+  }
+  playbtn.addEventListener("click", function () {
+    if (audio.paused) audio.play(); else audio.pause();
+  });
+  audio.addEventListener("play", function () { playbtn.textContent = "II"; });
+  audio.addEventListener("pause", function () { playbtn.textContent = "\u25B6"; });
+  audio.addEventListener("ended", function () {
+    if (current + 1 < tracks.length) setTrack(current + 1, true);
+    else playbtn.textContent = "\u25B6";
+  });
+  document.getElementById("seekbar").addEventListener("click", function (e) {
+    if (!audio.duration) return;
+    var rect = e.currentTarget.getBoundingClientRect();
+    audio.currentTime = (e.clientX - rect.left) / rect.width * audio.duration;
+  });
+  document.querySelectorAll(".chip.track").forEach(function (c) {
+    c.addEventListener("click", function () { setTrack(Number(c.dataset.index), false); });
+  });
+  audio.addEventListener("timeupdate", function () {
+    fill.style.width = audio.duration ? (audio.currentTime / audio.duration * 100) + "%" : "0%";
+    time.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration || 0);
+    var sounding = tracks[current].sounding || [];
+    var tags = {}, modes = {};
+    for (var i = 0; i < sounding.length; i++) {
+      var ev = sounding[i];
+      if (audio.currentTime >= ev.s && audio.currentTime < ev.e) {
+        tags[ev.tag] = 1; modes[ev.mode] = 1;
+      }
+    }
+    document.querySelectorAll(".frag").forEach(function (g) {
+      g.classList.toggle("singing", !!tags[g.dataset.tag]);
+    });
+    document.querySelectorAll(".bandchart .bar").forEach(function (b) {
+      b.classList.toggle("singing", !!modes[Number(b.dataset.mode)]);
+    });
+    document.querySelectorAll(".chip.legend").forEach(function (c) {
+      c.classList.toggle("active", !!tags[c.dataset.tag]);
+    });
+  });
+  function seekToTag(tag) {
+    var sounding = tracks[current].sounding || [];
+    var first = null;
+    for (var i = 0; i < sounding.length; i++) {
+      if (sounding[i].tag === tag) { first = sounding[i].s; break; }
+    }
+    if (first !== null) { audio.currentTime = Math.max(0, first - 0.3); audio.play(); }
+  }
+  document.querySelectorAll(".chip.legend").forEach(function (c) {
+    c.addEventListener("click", function () { seekToTag(c.dataset.tag); });
+  });
+  document.querySelectorAll(".frag").forEach(function (g) {
+    g.addEventListener("click", function () { seekToTag(g.dataset.tag); });
+  });
+  document.querySelectorAll(".bandchart .bar").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var mode = Number(b.dataset.mode);
+      var sounding = tracks[current].sounding || [];
+      var first = null;
+      for (var i = 0; i < sounding.length; i++) {
+        if (sounding[i].mode === mode) { first = sounding[i].s; break; }
+      }
+      if (first !== null) {
+        audio.currentTime = Math.max(0, first - 0.3);
+        audio.play();
+      }
+    });
+  });
+  setTrack(0, false);
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
