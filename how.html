@@ -127,6 +127,13 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
   text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
 @keyframes nyswing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.techrow { margin-bottom: 2px; }
+.techrow .chip.tab {
+  background: var(--card2); color: var(--muted); font-weight: 600;
+}
+.techrow .chip.tab.active {
+  background: var(--grad); border-color: transparent; color: #17130c;
+}
 .chip {
   font-size: 13px; border: 1px solid var(--line); background: var(--card2);
   color: var(--text); border-radius: 999px; padding: 6px 14px; cursor: pointer;

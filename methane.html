@@ -128,6 +128,13 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
   text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
 @keyframes nyswing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.techrow { margin-bottom: 2px; }
+.techrow .chip.tab {
+  background: var(--card2); color: var(--muted); font-weight: 600;
+}
+.techrow .chip.tab.active {
+  background: var(--grad); border-color: transparent; color: #17130c;
+}
 .chip {
   font-size: 13px; border: 1px solid var(--line); background: var(--card2);
   color: var(--text); border-radius: 999px; padding: 6px 14px; cursor: pointer;
@@ -206,7 +213,7 @@ audio.full { width: 100%; height: 40px; margin-top: 6px; }
     </div>
   </div>
 
-  <section class="card" id="card" data-tracks="[{&quot;label&quot;: &quot;Сухая тема&quot;, &quot;src&quot;: &quot;audio/methane_theme.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 1.0, &quot;e&quot;: 2.6, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 2.6, &quot;e&quot;: 4.2, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}], &quot;length_s&quot;: 6.2, &quot;drama&quot;: &quot;Все полосы молекулы по возрастанию частот — «визитная карточка» спектра, без фразировки. Слушать рядом с пьесой: разница и есть работа композитора.&quot;, &quot;movement&quot;: &quot;Линейно по возрастанию частот — единственная линейная дорожка карточки, намеренно.&quot;, &quot;decisions&quot;: &quot;Равная сила атак, шаг 1,6 с, голос I, длительность 1,6 с.&quot;}, {&quot;label&quot;: &quot;Пьеса&quot;, &quot;src&quot;: &quot;audio/methane_piece.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 2.0, &quot;e&quot;: 2.45, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 2.3, &quot;e&quot;: 2.75, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 4.6, &quot;e&quot;: 5.05, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 4.9, &quot;e&quot;: 5.35, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 7.2, &quot;e&quot;: 7.65, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 7.5, &quot;e&quot;: 7.95, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 11.0, &quot;e&quot;: 11.45, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 11.3, &quot;e&quot;: 11.75, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 11.6, &quot;e&quot;: 12.05, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 13.2, &quot;e&quot;: 13.65, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 13.5, &quot;e&quot;: 13.95, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 13.8, &quot;e&quot;: 14.25, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 17.0, &quot;e&quot;: 17.45, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 17.3, &quot;e&quot;: 17.75, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 19.0, &quot;e&quot;: 19.45, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 19.3, &quot;e&quot;: 19.75, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 21.0, &quot;e&quot;: 21.45, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 25.0, &quot;e&quot;: 27.2, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 25.8, &quot;e&quot;: 26.25, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 26.4, &quot;e&quot;: 26.85, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 29.0, &quot;e&quot;: 31.2, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 29.8, &quot;e&quot;: 30.25, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 30.6, &quot;e&quot;: 31.05, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 33.0, &quot;e&quot;: 35.4, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 33.8, &quot;e&quot;: 34.25, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 34.6, &quot;e&quot;: 35.05, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 40.0, &quot;e&quot;: 40.5, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 40.0, &quot;e&quot;: 40.55, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 40.3, &quot;e&quot;: 40.8, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 40.3, &quot;e&quot;: 40.85, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 42.0, &quot;e&quot;: 42.5, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 42.0, &quot;e&quot;: 42.55, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 42.3, &quot;e&quot;: 42.8, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 42.3, &quot;e&quot;: 42.85, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 44.0, &quot;e&quot;: 44.5, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 44.0, &quot;e&quot;: 44.55, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 44.3, &quot;e&quot;: 44.8, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 44.3, &quot;e&quot;: 44.85, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 46.5, &quot;e&quot;: 49.3, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 46.5, &quot;e&quot;: 49.3, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}], &quot;length_s&quot;: 52.0, &quot;drama&quot;: &quot;Только две полосы. Лёгкое скерцо: три пары коротких ударов, затем те же шесть ударов складываются в две тройки. Одно ожидаемое вступление пропущено. В финале два исполнителя впервые совпадают по ритму.&quot;, &quot;movement&quot;: &quot;Ритмические превращения одного материала: пары → тройки → пропуск → совпадение.&quot;, &quot;decisions&quot;: &quot;Пропуск — третья пара без высокого удара; в финале голос I держит низкую полосу, голос II высокую, моменты их атак совпадают.&quot;}, {&quot;label&quot;: &quot;Минимализм&quot;, &quot;src&quot;: &quot;audio/methane_variant_02_R5_minimalism.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 2.0, &quot;e&quot;: 5.6, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 7.2, &quot;e&quot;: 10.8, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 13.4, &quot;e&quot;: 17.0, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 13.4, &quot;e&quot;: 17.0, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 18.8, &quot;e&quot;: 22.4, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 24.8, &quot;e&quot;: 29.3, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}], &quot;length_s&quot;: 30.3, &quot;drama&quot;: &quot;Тот же материал полос (Метан), прочитанный иначе — по правилу рубрикатора «Минимализм».&quot;, &quot;movement&quot;: &quot;Каждая полоса звучит длинно и редко, голоса чередуются; одна вертикаль из дальних полос на двух третях формы; закрывает самая низкая.&quot;, &quot;decisions&quot;: &quot;Длительности 3,6 с, шаг 5,2 с; вертикаль — полосы-«дальние родственники» (крайние и средняя).&quot;}]">
+  <section class="card" id="card" data-tracks="[{&quot;label&quot;: &quot;Сухая тема&quot;, &quot;tech&quot;: &quot;base&quot;, &quot;src&quot;: &quot;audio/methane_theme.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 1.0, &quot;e&quot;: 2.6, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 2.6, &quot;e&quot;: 4.2, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}], &quot;length_s&quot;: 6.2, &quot;drama&quot;: &quot;Все полосы молекулы по возрастанию частот — «визитная карточка» спектра, без фразировки. Слушать рядом с пьесой: разница и есть работа композитора.&quot;, &quot;movement&quot;: &quot;Линейно по возрастанию частот — единственная линейная дорожка карточки, намеренно.&quot;, &quot;decisions&quot;: &quot;Равная сила атак, шаг 1,6 с, голос I, длительность 1,6 с.&quot;}, {&quot;label&quot;: &quot;Пьеса&quot;, &quot;tech&quot;: &quot;rubricator&quot;, &quot;src&quot;: &quot;audio/methane_piece.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 2.0, &quot;e&quot;: 2.45, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 2.3, &quot;e&quot;: 2.75, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 4.6, &quot;e&quot;: 5.05, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 4.9, &quot;e&quot;: 5.35, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 7.2, &quot;e&quot;: 7.65, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 7.5, &quot;e&quot;: 7.95, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 11.0, &quot;e&quot;: 11.45, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 11.3, &quot;e&quot;: 11.75, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 11.6, &quot;e&quot;: 12.05, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 13.2, &quot;e&quot;: 13.65, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 13.5, &quot;e&quot;: 13.95, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 13.8, &quot;e&quot;: 14.25, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 17.0, &quot;e&quot;: 17.45, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 17.3, &quot;e&quot;: 17.75, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 19.0, &quot;e&quot;: 19.45, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 19.3, &quot;e&quot;: 19.75, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 21.0, &quot;e&quot;: 21.45, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 25.0, &quot;e&quot;: 27.2, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 25.8, &quot;e&quot;: 26.25, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 26.4, &quot;e&quot;: 26.85, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 29.0, &quot;e&quot;: 31.2, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 29.8, &quot;e&quot;: 30.25, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 30.6, &quot;e&quot;: 31.05, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 33.0, &quot;e&quot;: 35.4, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 33.8, &quot;e&quot;: 34.25, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 34.6, &quot;e&quot;: 35.05, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 40.0, &quot;e&quot;: 40.5, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 40.0, &quot;e&quot;: 40.55, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 40.3, &quot;e&quot;: 40.8, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 40.3, &quot;e&quot;: 40.85, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 42.0, &quot;e&quot;: 42.5, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 42.0, &quot;e&quot;: 42.55, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 42.3, &quot;e&quot;: 42.8, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 42.3, &quot;e&quot;: 42.85, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 44.0, &quot;e&quot;: 44.5, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 44.0, &quot;e&quot;: 44.55, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 44.3, &quot;e&quot;: 44.8, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 44.3, &quot;e&quot;: 44.85, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 46.5, &quot;e&quot;: 49.3, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 46.5, &quot;e&quot;: 49.3, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}], &quot;length_s&quot;: 52.0, &quot;drama&quot;: &quot;Только две полосы. Лёгкое скерцо: три пары коротких ударов, затем те же шесть ударов складываются в две тройки. Одно ожидаемое вступление пропущено. В финале два исполнителя впервые совпадают по ритму.&quot;, &quot;movement&quot;: &quot;Ритмические превращения одного материала: пары → тройки → пропуск → совпадение.&quot;, &quot;decisions&quot;: &quot;Пропуск — третья пара без высокого удара; в финале голос I держит низкую полосу, голос II высокую, моменты их атак совпадают.&quot;}, {&quot;label&quot;: &quot;Минимализм&quot;, &quot;tech&quot;: &quot;rubricator&quot;, &quot;src&quot;: &quot;audio/methane_variant_02_R5_minimalism.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 2.0, &quot;e&quot;: 5.6, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 7.2, &quot;e&quot;: 10.8, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 13.4, &quot;e&quot;: 17.0, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 13.4, &quot;e&quot;: 17.0, &quot;tag&quot;: &quot;stretch&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 18.8, &quot;e&quot;: 22.4, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}, {&quot;s&quot;: 24.8, &quot;e&quot;: 29.3, &quot;tag&quot;: &quot;bend&quot;, &quot;mode&quot;: 4}], &quot;length_s&quot;: 30.3, &quot;drama&quot;: &quot;Тот же материал полос (Метан), прочитанный иначе — по правилу рубрикатора «Минимализм».&quot;, &quot;movement&quot;: &quot;Каждая полоса звучит длинно и редко, голоса чередуются; одна вертикаль из дальних полос на двух третях формы; закрывает самая низкая.&quot;, &quot;decisions&quot;: &quot;Длительности 3,6 с, шаг 5,2 с; вертикаль — полосы-«дальние родственники» (крайние и средняя).&quot;}]">
     <div class="head">
       <span class="num">II</span>
       <span class="title">«Игра на двух нотах»</span>
@@ -217,6 +224,7 @@ audio.full { width: 100%; height: 40px; margin-top: 6px; }
       <span class="chip meta">2 полосы</span>
       <span class="chip meta">голос I — арфа, голос II — флейта, голос III — струнные</span>
     </div>
+    <div class="chips techrow" id="techrow">{{TECHROW}}</div>
     <div class="chips" id="trackchips">
       <button class='chip track' data-index='0'>Сухая тема</button><button class='chip track' data-index='1'>Пьеса</button><button class='chip track' data-index='2'>Минимализм</button>
     </div>
@@ -296,7 +304,7 @@ audio.full { width: 100%; height: 40px; margin-top: 6px; }
   </section>
   <footer>
     Источник данных: Данные: наблюдаемые газофазные таблицы NIST — <a href='https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Mask=800'>https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Mask=800</a><br>
-    Собрано 14.12.2026 00:26
+    Собрано 15.12.2026 13:01
   </footer>
 </main>
 <script>
@@ -331,6 +339,23 @@ function init() {
       c.classList.toggle("active", i === idx);
     });
     if (autoplay) audio.play();
+  }
+  function setTech(tech) {
+    document.querySelectorAll(".chip.track").forEach(function (c) {
+      var tr = tracks[Number(c.dataset.index)] || {};
+      var show = (tech === "all") || (tr.tech === tech) || (tr.tech === "base");
+      c.style.display = show ? "" : "none";
+    });
+    document.querySelectorAll(".chip.tab").forEach(function (c) {
+      c.classList.toggle("active", c.dataset.tech === tech);
+    });
+    if (!tracks[current] || (tracks[current].tech || "base") !== tech &&
+        tech !== "all") {
+      var firstIdx = tracks.findIndex(function (tr, i) {
+        return (tr.tech || "base") === tech;
+      });
+      if (firstIdx >= 0) setTrack(firstIdx, false);
+    }
   }
   playbtn.addEventListener("click", function () {
     if (audio.paused) audio.play(); else audio.pause();
@@ -398,6 +423,25 @@ function init() {
       }
     });
   });
+  // вкладки технологий: уникальные tech из дорожек, базовая всегда видна
+  var techs = [];
+  tracks.forEach(function (tr) {
+    var tech = tr.tech || "base";
+    if (techs.indexOf(tech) < 0) techs.push(tech);
+  });
+  var techLabels = {base: "Основа", rubricator: "Рубрикатор",
+                    composer: "Композиторский слой", neural: "Нейросеть"};
+  var row = document.getElementById("techrow");
+  row.innerHTML = "";
+  techs.forEach(function (tech) {
+    var c = document.createElement("button");
+    c.className = "chip tab" + (tech === techs[0] ? " active" : "");
+    c.dataset.tech = tech;
+    c.textContent = techLabels[tech] || tech;
+    c.onclick = function () { setTech(tech); };
+    row.appendChild(c);
+  });
+  setTech(techs[0]);
   setTrack(0, false);
 }
 document.addEventListener("DOMContentLoaded", init);

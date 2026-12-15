@@ -128,6 +128,13 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
   text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
 @keyframes nyswing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.techrow { margin-bottom: 2px; }
+.techrow .chip.tab {
+  background: var(--card2); color: var(--muted); font-weight: 600;
+}
+.techrow .chip.tab.active {
+  background: var(--grad); border-color: transparent; color: #17130c;
+}
 .chip {
   font-size: 13px; border: 1px solid var(--line); background: var(--card2);
   color: var(--text); border-radius: 999px; padding: 6px 14px; cursor: pointer;
@@ -206,7 +213,7 @@ audio.full { width: 100%; height: 40px; margin-top: 6px; }
     </div>
   </div>
 
-  <section class="card" id="card" data-tracks="[{&quot;label&quot;: &quot;Сухая тема&quot;, &quot;src&quot;: &quot;audio/formaldehyde_theme.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 1.0, &quot;e&quot;: 2.6, &quot;tag&quot;: &quot;wag&quot;, &quot;mode&quot;: 6}, {&quot;s&quot;: 2.6, &quot;e&quot;: 4.2, &quot;tag&quot;: &quot;rock&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 4.2, &quot;e&quot;: 5.8, &quot;tag&quot;: &quot;scissor&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 5.8, &quot;e&quot;: 7.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}], &quot;length_s&quot;: 9.4, &quot;drama&quot;: &quot;Все полосы молекулы по возрастанию частот — «визитная карточка» спектра, без фразировки. Слушать рядом с пьесой: разница и есть работа композитора.&quot;, &quot;movement&quot;: &quot;Линейно по возрастанию частот — единственная линейная дорожка карточки, намеренно.&quot;, &quot;decisions&quot;: &quot;Равная сила атак, шаг 1,6 с, голос I, длительность 1,6 с.&quot;}, {&quot;label&quot;: &quot;Пьеса&quot;, &quot;src&quot;: &quot;audio/formaldehyde_piece.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 1.4, &quot;e&quot;: 1.9, &quot;tag&quot;: &quot;quote&quot;, &quot;mode&quot;: 17}, {&quot;s&quot;: 2.05, &quot;e&quot;: 2.9, &quot;tag&quot;: &quot;quote&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 3.1, &quot;e&quot;: 4.75, &quot;tag&quot;: &quot;quote&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 12.0, &quot;e&quot;: 12.9, &quot;tag&quot;: &quot;wag&quot;, &quot;mode&quot;: 6}, {&quot;s&quot;: 13.2, &quot;e&quot;: 14.1, &quot;tag&quot;: &quot;rock&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 14.4, &quot;e&quot;: 15.4, &quot;tag&quot;: &quot;scissor&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 16.0, &quot;e&quot;: 17.8, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 20.0, &quot;e&quot;: 20.9, &quot;tag&quot;: &quot;wag&quot;, &quot;mode&quot;: 6}, {&quot;s&quot;: 21.2, &quot;e&quot;: 22.1, &quot;tag&quot;: &quot;rock&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 22.4, &quot;e&quot;: 23.4, &quot;tag&quot;: &quot;scissor&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 24.0, &quot;e&quot;: 25.8, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 28.4, &quot;e&quot;: 31.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 34.0, &quot;e&quot;: 36.6, &quot;tag&quot;: &quot;scissor&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 37.4, &quot;e&quot;: 41.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 44.0, &quot;e&quot;: 53.0, &quot;tag&quot;: &quot;quote&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 44.0, &quot;e&quot;: 53.0, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}], &quot;length_s&quot;: 56.0, &quot;drama&quot;: &quot;Один протяжный голос узнаёт в конце фразы почти ту же карбонильную ноту, что звучала у ацетона. Обе темы показаны по отдельности, затем карбонилы накладываются — медленные биения.&quot;, &quot;movement&quot;: &quot;От цитаты к узнаванию: темы по отдельности, затем наложение двух карбонилов.&quot;, &quot;decisions&quot;: &quot;Карбонилы 328,89 и 331,76 Гц дают ≈2,87 биения в секунду; наложение длится девять секунд и гаснет.&quot;}, {&quot;label&quot;: &quot;Минимализм&quot;, &quot;src&quot;: &quot;audio/formaldehyde_variant_02_R5_minimalism.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 2.0, &quot;e&quot;: 5.6, &quot;tag&quot;: &quot;wag&quot;, &quot;mode&quot;: 6}, {&quot;s&quot;: 7.2, &quot;e&quot;: 10.8, &quot;tag&quot;: &quot;rock&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 12.4, &quot;e&quot;: 16.0, &quot;tag&quot;: &quot;scissor&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 17.6, &quot;e&quot;: 21.2, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 23.8, &quot;e&quot;: 27.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 23.8, &quot;e&quot;: 27.4, &quot;tag&quot;: &quot;scissor&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 29.2, &quot;e&quot;: 32.8, &quot;tag&quot;: &quot;wag&quot;, &quot;mode&quot;: 6}, {&quot;s&quot;: 35.2, &quot;e&quot;: 39.7, &quot;tag&quot;: &quot;wag&quot;, &quot;mode&quot;: 6}], &quot;length_s&quot;: 40.7, &quot;drama&quot;: &quot;Тот же материал полос (Формальдегид), прочитанный иначе — по правилу рубрикатора «Минимализм».&quot;, &quot;movement&quot;: &quot;Каждая полоса звучит длинно и редко, голоса чередуются; одна вертикаль из дальних полос на двух третях формы; закрывает самая низкая.&quot;, &quot;decisions&quot;: &quot;Длительности 3,6 с, шаг 5,2 с; вертикаль — полосы-«дальние родственники» (крайние и средняя).&quot;}]">
+  <section class="card" id="card" data-tracks="[{&quot;label&quot;: &quot;Сухая тема&quot;, &quot;tech&quot;: &quot;base&quot;, &quot;src&quot;: &quot;audio/formaldehyde_theme.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 1.0, &quot;e&quot;: 2.6, &quot;tag&quot;: &quot;wag&quot;, &quot;mode&quot;: 6}, {&quot;s&quot;: 2.6, &quot;e&quot;: 4.2, &quot;tag&quot;: &quot;rock&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 4.2, &quot;e&quot;: 5.8, &quot;tag&quot;: &quot;scissor&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 5.8, &quot;e&quot;: 7.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}], &quot;length_s&quot;: 9.4, &quot;drama&quot;: &quot;Все полосы молекулы по возрастанию частот — «визитная карточка» спектра, без фразировки. Слушать рядом с пьесой: разница и есть работа композитора.&quot;, &quot;movement&quot;: &quot;Линейно по возрастанию частот — единственная линейная дорожка карточки, намеренно.&quot;, &quot;decisions&quot;: &quot;Равная сила атак, шаг 1,6 с, голос I, длительность 1,6 с.&quot;}, {&quot;label&quot;: &quot;Пьеса&quot;, &quot;tech&quot;: &quot;rubricator&quot;, &quot;src&quot;: &quot;audio/formaldehyde_piece.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 1.4, &quot;e&quot;: 1.9, &quot;tag&quot;: &quot;quote&quot;, &quot;mode&quot;: 17}, {&quot;s&quot;: 2.05, &quot;e&quot;: 2.9, &quot;tag&quot;: &quot;quote&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 3.1, &quot;e&quot;: 4.75, &quot;tag&quot;: &quot;quote&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 12.0, &quot;e&quot;: 12.9, &quot;tag&quot;: &quot;wag&quot;, &quot;mode&quot;: 6}, {&quot;s&quot;: 13.2, &quot;e&quot;: 14.1, &quot;tag&quot;: &quot;rock&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 14.4, &quot;e&quot;: 15.4, &quot;tag&quot;: &quot;scissor&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 16.0, &quot;e&quot;: 17.8, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 20.0, &quot;e&quot;: 20.9, &quot;tag&quot;: &quot;wag&quot;, &quot;mode&quot;: 6}, {&quot;s&quot;: 21.2, &quot;e&quot;: 22.1, &quot;tag&quot;: &quot;rock&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 22.4, &quot;e&quot;: 23.4, &quot;tag&quot;: &quot;scissor&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 24.0, &quot;e&quot;: 25.8, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 28.4, &quot;e&quot;: 31.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 34.0, &quot;e&quot;: 36.6, &quot;tag&quot;: &quot;scissor&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 37.4, &quot;e&quot;: 41.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 44.0, &quot;e&quot;: 53.0, &quot;tag&quot;: &quot;quote&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 44.0, &quot;e&quot;: 53.0, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}], &quot;length_s&quot;: 56.0, &quot;drama&quot;: &quot;Один протяжный голос узнаёт в конце фразы почти ту же карбонильную ноту, что звучала у ацетона. Обе темы показаны по отдельности, затем карбонилы накладываются — медленные биения.&quot;, &quot;movement&quot;: &quot;От цитаты к узнаванию: темы по отдельности, затем наложение двух карбонилов.&quot;, &quot;decisions&quot;: &quot;Карбонилы 328,89 и 331,76 Гц дают ≈2,87 биения в секунду; наложение длится девять секунд и гаснет.&quot;}, {&quot;label&quot;: &quot;Минимализм&quot;, &quot;tech&quot;: &quot;rubricator&quot;, &quot;src&quot;: &quot;audio/formaldehyde_variant_02_R5_minimalism.mp3&quot;, &quot;sounding&quot;: [{&quot;s&quot;: 2.0, &quot;e&quot;: 5.6, &quot;tag&quot;: &quot;wag&quot;, &quot;mode&quot;: 6}, {&quot;s&quot;: 7.2, &quot;e&quot;: 10.8, &quot;tag&quot;: &quot;rock&quot;, &quot;mode&quot;: 5}, {&quot;s&quot;: 12.4, &quot;e&quot;: 16.0, &quot;tag&quot;: &quot;scissor&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 17.6, &quot;e&quot;: 21.2, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 23.8, &quot;e&quot;: 27.4, &quot;tag&quot;: &quot;CO&quot;, &quot;mode&quot;: 2}, {&quot;s&quot;: 23.8, &quot;e&quot;: 27.4, &quot;tag&quot;: &quot;scissor&quot;, &quot;mode&quot;: 3}, {&quot;s&quot;: 29.2, &quot;e&quot;: 32.8, &quot;tag&quot;: &quot;wag&quot;, &quot;mode&quot;: 6}, {&quot;s&quot;: 35.2, &quot;e&quot;: 39.7, &quot;tag&quot;: &quot;wag&quot;, &quot;mode&quot;: 6}], &quot;length_s&quot;: 40.7, &quot;drama&quot;: &quot;Тот же материал полос (Формальдегид), прочитанный иначе — по правилу рубрикатора «Минимализм».&quot;, &quot;movement&quot;: &quot;Каждая полоса звучит длинно и редко, голоса чередуются; одна вертикаль из дальних полос на двух третях формы; закрывает самая низкая.&quot;, &quot;decisions&quot;: &quot;Длительности 3,6 с, шаг 5,2 с; вертикаль — полосы-«дальние родственники» (крайние и средняя).&quot;}]">
     <div class="head">
       <span class="num">III</span>
       <span class="title">«Знакомый голос»</span>
@@ -217,6 +224,7 @@ audio.full { width: 100%; height: 40px; margin-top: 6px; }
       <span class="chip meta">4 полосы</span>
       <span class="chip meta">голос I — арфа, голос II — флейта, голос III — струнные</span>
     </div>
+    <div class="chips techrow" id="techrow">{{TECHROW}}</div>
     <div class="chips" id="trackchips">
       <button class='chip track' data-index='0'>Сухая тема</button><button class='chip track' data-index='1'>Пьеса</button><button class='chip track' data-index='2'>Минимализм</button>
     </div>
@@ -314,7 +322,7 @@ audio.full { width: 100%; height: 40px; margin-top: 6px; }
   </section>
   <footer>
     Источник данных: Данные: наблюдаемые газофазные таблицы NIST — <a href='https://webbook.nist.gov/cgi/cbook.cgi?ID=C50000&Mask=800'>https://webbook.nist.gov/cgi/cbook.cgi?ID=C50000&Mask=800</a><br>
-    Собрано 14.12.2026 00:26
+    Собрано 15.12.2026 13:01
   </footer>
 </main>
 <script>
@@ -349,6 +357,23 @@ function init() {
       c.classList.toggle("active", i === idx);
     });
     if (autoplay) audio.play();
+  }
+  function setTech(tech) {
+    document.querySelectorAll(".chip.track").forEach(function (c) {
+      var tr = tracks[Number(c.dataset.index)] || {};
+      var show = (tech === "all") || (tr.tech === tech) || (tr.tech === "base");
+      c.style.display = show ? "" : "none";
+    });
+    document.querySelectorAll(".chip.tab").forEach(function (c) {
+      c.classList.toggle("active", c.dataset.tech === tech);
+    });
+    if (!tracks[current] || (tracks[current].tech || "base") !== tech &&
+        tech !== "all") {
+      var firstIdx = tracks.findIndex(function (tr, i) {
+        return (tr.tech || "base") === tech;
+      });
+      if (firstIdx >= 0) setTrack(firstIdx, false);
+    }
   }
   playbtn.addEventListener("click", function () {
     if (audio.paused) audio.play(); else audio.pause();
@@ -416,6 +441,25 @@ function init() {
       }
     });
   });
+  // вкладки технологий: уникальные tech из дорожек, базовая всегда видна
+  var techs = [];
+  tracks.forEach(function (tr) {
+    var tech = tr.tech || "base";
+    if (techs.indexOf(tech) < 0) techs.push(tech);
+  });
+  var techLabels = {base: "Основа", rubricator: "Рубрикатор",
+                    composer: "Композиторский слой", neural: "Нейросеть"};
+  var row = document.getElementById("techrow");
+  row.innerHTML = "";
+  techs.forEach(function (tech) {
+    var c = document.createElement("button");
+    c.className = "chip tab" + (tech === techs[0] ? " active" : "");
+    c.dataset.tech = tech;
+    c.textContent = techLabels[tech] || tech;
+    c.onclick = function () { setTech(tech); };
+    row.appendChild(c);
+  });
+  setTech(techs[0]);
   setTrack(0, false);
 }
 document.addEventListener("DOMContentLoaded", init);
